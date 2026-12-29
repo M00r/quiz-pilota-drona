@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz pilota drona</title>
+<meta name="claude:search" content="Quiz po polsku z przepisów i praktyki latania dronem: A1/A3, A2, STS-01, STS-02, strefy, baterie, pogoda, loty nocne, drony w Policji. Losuje 40 pytań z dużej bazy, po odpowiedzi pokazuje poprawną na zielono, a przy błędzie wyjaśnia dlaczego i cytuje przepis. Niebieska strona z rysunkiem drona. Test, egzamin próbny, fiszki, drone exam trainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1522);--ink:light-dark(#101826,#eef3fa);--mut:light-dark(#4d596b,#a9b6c8);--line:light-dark(#c9d2de,#33435a);--sky:light-dark(#1259b8,#123f80);--mag:light-dark(#b0155f,#ff7db8);--card:light-dark(#fff,#142033);--ok:light-dark(#137a3d,#5fd58d);--okb:light-dark(#d9f4e2,#123d27);--no:light-dark(#b3261e,#ff9c94);--nob:light-dark(#fde3e1,#4a1d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+button{font:600 17px/1.3 Barlow,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+[hidden]{display:none!important}
+.in{max-width:1080px;margin:auto;padding:0 max(16px,4vw)}
+.go{background:var(--mag);color:light-dark(#fff,#240a18);border:0;border-radius:6px;padding:14px 26px;font-size:19px}
+.alt{background:none;border:1.5px solid var(--line);border-radius:6px;padding:10px 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="start">
+<style>
+.hero{background:var(--sky);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
+.hero .tx{padding:44px 0}.hero p{max-width:34em;margin:14px 0 24px}
+.hero .go{background:#fff;color:#0c3f86}.hero svg{display:block;width:100%;height:auto}
+.hero .go:disabled{opacity:.5;cursor:not-allowed}
+.set{padding-block:30px 48px}.set h2{font-size:25px;margin-bottom:4px}.set p{color:var(--mut);margin:0 0 16px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px}
+.chips label{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer}
+.chips input{width:20px;height:20px;accent-color:var(--mag);flex:none}.chips b{margin-left:auto;font-weight:500;color:var(--mut)}
+.lv{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-bottom:14px}.lv label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.lv input{width:20px;height:20px;accent-color:var(--mag)}.lv button{margin-left:auto}
+.note{font-size:15px;margin-top:22px!important}
+@media(max-width:640px){.hero .in{grid-template-columns:1fr;gap:0}.hero .tx{padding:30px 0 10px}}
+</style>
+<section class="hero"><div class="in"><div class="tx">
+<h1>Quiz pilota drona</h1>
+<p>Każdy quiz to 40 pytań wylosowanych z bazy <span id="total"></span>. Cztery odpowiedzi, jedna prawidłowa. Próg zaliczenia: 75%.</p>
+<button class="go" id="run">Zrób quiz</button>
+</div>
+<svg viewBox="0 0 520 360" role="img" aria-label="Dron na wysokości 120 metrów nad kontrolowanym obszarem naziemnym, pilot stoi na ziemi">
+<circle cx="430" cy="66" r="30" fill="#ffe08a"/>
+<path d="M0 262q70-52 150-22t150-14 220 12v122H0z" fill="#3f86dc"/>
+<path d="M0 300h520v60H0z" fill="#0b2f63"/>
+<path d="M150 300 210 110h170l60 190z" fill="#fff" opacity=".13"/>
+<path d="M150 300 210 110h170l60 190" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
+<g fill="#fff"><rect x="262" y="96" width="66" height="24" rx="10"/><path d="M225 88h140v7H225z"/><path d="M190 80h80v5h-80zM320 80h80v5h-80z"/><path d="M227 82h6v14h-6zM357 82h6v14h-6z"/><path d="M268 118h5l-9 20h-5zM317 118h5l9 20h-5z"/></g>
+<circle cx="295" cy="121" r="9" fill="#0b2f63"/><circle cx="278" cy="104" r="4" fill="#4be38a"/>
+<path d="M476 112v186M468 112h16M468 298h16" stroke="#fff" stroke-width="2"/>
+<g fill="#fff" font-family="Barlow,sans-serif" font-weight="600" font-size="18"><text x="466" y="212" text-anchor="end">120 m</text><text x="295" y="336" text-anchor="middle">kontrolowany obszar naziemny</text><text x="66" y="336" text-anchor="middle">pilot</text></g>
+<g fill="#fff"><circle cx="66" cy="246" r="9"/><path d="M55 258h22l3 26h-6v16h-7v-14h-3v14h-7v-16h-5z"/></g>
+</svg></div></section>
+<section class="set in"><h2>Zakres losowania</h2><p>Domyślnie wszystko. Odznacz działy, których teraz nie ćwiczysz.</p>
+<div class="lv" role="radiogroup" aria-label="Poziom"><label><input type="radio" name="lv" id="lv-a" value="a" checked>Wszystkie pytania</label><label><input type="radio" name="lv" id="lv-h" value="h">Tylko trudne</label><button class="alt" id="all">Odznacz wszystko</button></div>
+<div class="chips" id="chips"></div>
+<p class="note" id="hist"></p>
+<p class="note">Stan prawny: grudzień 2026. Baza do nauki, nie jest oficjalnym zbiorem pytań ULC.</p></section>
+</main>
+
+<main id="quiz" hidden>
+<style>
+.bar{background:var(--sky);color:#fff}.bar .in{padding-block:14px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;max-width:820px}
+.bar b{font:700 22px "Barlow Semi Condensed",sans-serif}.bar button{margin-left:auto;background:none;border:1.5px solid #ffffff99;border-radius:6px;padding:6px 14px;font-size:15px}
+.trk{display:flex;gap:2px;width:100%;margin-top:6px}.trk i{flex:1;height:8px;background:#ffffff40}.trk .g{background:#6be39a}.trk .r{background:#ff9d95}.trk .c{background:#fff}
+.q{max-width:820px;padding-block:28px 60px}.q small{color:var(--mut);font-size:15px}.q h2{font-size:clamp(24px,4vw,31px);margin:6px 0 20px;outline:0}
+.a{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font-weight:500;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:13px 16px;margin-bottom:10px}
+.a:not(:disabled):hover{border-color:var(--mag)}.a:disabled{cursor:default}.a span{flex:1}
+.a::before{content:"";width:18px;height:18px;border:2px solid var(--mut);border-radius:50%;flex:none}
+.a.sel::before{background:currentColor;box-shadow:inset 0 0 0 3px var(--card)}
+.a.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:600}.a.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.fb{margin:18px 0}.fb p{margin:0 0 6px}.fb .s{color:var(--mut);font-size:15px}
+</style>
+<div class="bar"><div class="in"><b id="num"></b><span id="pts"></span><button id="quit">Zakończ</button><div class="trk" id="trk" aria-hidden="true"></div></div></div>
+<section class="q in"><small id="cat"></small><h2 id="ask" tabindex="-1"></h2><div id="ans"></div>
+<div class="fb" id="fb" aria-live="polite"></div><button class="go" id="next" hidden>Następne pytanie</button></section>
+</main>
+
+<main id="end" hidden>
+<style>
+.res .in{padding-block:36px}.res{background:var(--sky);color:#fff}.res strong{display:block;font:700 clamp(60px,14vw,104px)/1 "Barlow Semi Condensed",sans-serif}.res p{margin:8px 0 22px}
+.res .go{background:#fff;color:#0c3f86;margin:0 8px 8px 0}.res .alt{border-color:#ffffff99}
+.sum{padding-block:30px 60px}.sum h2{font-size:26px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 62px;gap:14px;align-items:center;padding:7px 0}.row div{height:12px;background:var(--line);border-radius:2px}.row i{display:block;height:100%;background:var(--ok);border-radius:2px}.row b{text-align:right;font-weight:600}
+.w{border-top:1px solid var(--line);padding:16px 0}.w p{margin:4px 0;max-width:70ch}.w .g{color:var(--ok);font-weight:600}.w .r{color:var(--no)}.w .s{color:var(--mut);font-size:15px}
+#bad{margin-top:34px}
+</style>
+<section class="res"><div class="in"><h1 id="verd" tabindex="-1"></h1><strong id="score"></strong><p id="pct"></p>
+<button class="go" id="again">Zrób nowy quiz</button><button class="alt" id="fix">Powtórz błędne</button> <button class="alt" id="home">Zmień zakres</button></div></section>
+<section class="sum in"><h2>Wynik według działów</h2><div id="rows"></div><div id="bad"></div></section>
+</main>
+
+<script id="baza" type="text/plain">
+# dział | źródło | pytanie | poprawna | błędna | błędna | błędna | wyjaśnienie | klucz cytatu | ! = trudne
+O|2019/947, art. 3|Na jakie kategorie przepisy UE dzielą operacje dronami?|Otwarta, szczególna i certyfikowana|Rekreacyjna, komercyjna i państwowa|Lekka, średnia i ciężka|A1, A2 i A3|A1, A2 i A3 to podkategorie kategorii otwartej.|a3|
+O|2019/947, art. 3 lit. a|Która kategoria obejmuje operacje o najniższym ryzyku?|Otwarta|Szczególna|Certyfikowana|Wojskowa|Kategoria otwarta ma tak niskie ryzyko, że nie wymaga zezwolenia ani oświadczenia.|a3a|
+O|2019/947, art. 4 ust. 1 lit. e|Jaka jest maksymalna wysokość lotu w kategorii otwartej?|120 m od najbliższego punktu powierzchni ziemi|120 m nad poziomem morza|150 m od miejsca startu|100 m od najbliższego punktu powierzchni ziemi|Wysokość liczy się od terenu pod dronem, a nie od punktu startu.|a4e|
+O|2019/947, UAS.OPEN.010 pkt 3|O ile można przelecieć ponad sztuczną przeszkodę wyższą niż 105 m na wniosek jej zarządcy?|Do 15 m ponad przeszkodę|Do 30 m ponad przeszkodę|Do 50 m ponad przeszkodę|Do 120 m ponad przeszkodę|Dotyczy lotu w odległości poziomej do 50 m od przeszkody.|o13|
+O|2019/947, UAS.OPEN.010 pkt 3|W jakiej odległości poziomej od przeszkody wyższej niż 105 m wolno przekroczyć limit 120 m (na wniosek zarządcy)?|Do 50 m|Do 15 m|Do 100 m|Do 150 m||o13|
+O|2019/947, art. 4 ust. 1 lit. b|Jaka jest górna granica masy startowej drona w kategorii otwartej?|Mniej niż 25 kg|Mniej niż 4 kg|Mniej niż 20 kg|Mniej niż 150 kg||a4b|
+O|2019/947, art. 4 ust. 1 lit. f|Czego nie wolno robić dronem w kategorii otwartej?|Zrzucać materiałów i przewozić materiałów niebezpiecznych|Nagrywać filmów z powietrza|Wykonywać lotów zarobkowych|Latać po zachodzie słońca||a4f|
+O|2019/947, art. 4 ust. 1 lit. d|Lot w kategorii otwartej wykonuje się co do zasady:|W zasięgu widoczności wzrokowej (VLOS)|Poza zasięgiem widoczności wzrokowej (BVLOS)|Wyłącznie w trybie automatycznym|Wyłącznie w obecności obserwatora||a4d|
+O|2019/947, art. 3 lit. a|Czy lot w kategorii otwartej wymaga zezwolenia na operację?|Nie, jeśli spełnione są warunki tej kategorii|Tak, każdorazowo od Prezesa ULC|Tak, ale tylko przy lotach zarobkowych|Tak, ale tylko dla dronów z kamerą|Zgoda na lot w danej strefie geograficznej to odrębna sprawa.|a3a|
+O|2019/947, UAS.OPEN.020 pkt 2|Jaka zasada dotyczy zgromadzeń osób w podkategorii A1?|Przelot nad nimi jest zabroniony|Przelot jest możliwy dronem klasy C1|Przelot jest możliwy powyżej 50 m|Przelot jest możliwy za zgodą organizatora||o22|
+O|2019/947, UAS.OPEN.020 pkt 2|Którym dronem w podkategorii A1 można przelecieć nad pojedynczą osobą postronną?|Klasy C0|Klasy C1|Klasy C2|Klasy C3|Nawet wtedy należy takich przelotów unikać. Dronem C1 nie wolno ich planować.|o22|
+O|2019/947, UAS.OPEN.020 pkt 1|Co robi pilot drona C1, gdy dron niespodziewanie znajdzie się nad osobą postronną?|Jak najszybciej skraca czas przelotu nad nią|Zawisa i czeka, aż osoba odejdzie|Zwiększa wysokość do 120 m i kontynuuje zadanie|Włącza światła i kontynuuje lot||o21|
+O|2019/947, UAS.OPEN.020 pkt 3|Do jakiej odległości od pilota wolno korzystać z trybu „follow me” w A1?|50 m|30 m|100 m|150 m||o23|
+O|2019/947, UAS.OPEN.020 pkt 4 lit. b|Ile pytań ma egzamin online A1/A3?|40|20|30|60||o24|
+O|2019/947, UAS.OPEN.020 pkt 4 lit. b|Jaki jest próg zaliczenia egzaminu A1/A3?|75%|50%|60%|90%|Przy 40 pytaniach to 30 poprawnych odpowiedzi.|o24|
+O|2019/947, UAS.OPEN.070 pkt 1|Jak długo ważne są kompetencje A1/A3?|5 lat|2 lata|3 lata|Bezterminowo||o71|
+O|2019/947, UAS.OPEN.040 pkt 2|Jaka jest w A3 minimalna odległość pozioma od terenów mieszkaniowych?|150 m|50 m|100 m|120 m|Tak samo od terenów użytkowych, przemysłowych i rekreacyjnych.|o42|
+O|2019/947, UAS.OPEN.040 pkt 2|Które tereny wymagają w A3 zachowania co najmniej 150 m odległości?|Mieszkaniowe, użytkowe, przemysłowe i rekreacyjne|Wyłącznie mieszkaniowe|Leśne, rolne i wodne|Wyłącznie mieszkaniowe i przemysłowe||o42|
+O|2019/947, UAS.OPEN.040 pkt 1|Gdzie wykonuje się loty w podkategorii A3?|Tam, gdzie lot nie zagrozi żadnej osobie postronnej|W centrum miasta po wygrodzeniu terenu|Dowolnie, byle poniżej 50 m|Nad osobami postronnymi, które wyraziły zgodę||o41|
+O|2019/947, UAS.OPEN.040 pkt 4 lit. e|Drony których klas mogą latać w podkategorii A3?|C2, C3 i C4|Tylko C0 i C1|Tylko C5 i C6|Tylko C4|Przepis wymienia kolejno C2 (lit. c), C3 (lit. d) i C4 (lit. e).|o44e|
+O|2019/947, art. 20 lit. b|Dron bez oznaczenia klasy, o masie 1,5 kg, może dziś latać w kategorii otwartej:|Tylko w podkategorii A3|W podkategorii A1|W podkategorii A2|W żadnej podkategorii|Od 1 stycznia 2024 r. drony bez klasy: A1 poniżej 250 g, A3 poniżej 25 kg.|a20b|
+O|2019/947, art. 20 lit. a|Dron bez oznaczenia klasy o masie startowej poniżej 250 g może latać w podkategorii:|A1|Wyłącznie A2|Wyłącznie A3|Żadnej z nich||a20a|
+O|2019/947, UAS.OPEN.020 pkt 5 lit. a|Jaką prędkość maksymalną może mieć dron prywatnej konstrukcji poniżej 250 g, używany w A1?|Mniej niż 19 m/s|Mniej niż 5 m/s|Mniej niż 30 m/s|Mniej niż 50 m/s||o25|
+O|2019/945, część 1 pkt 1|Jaką masę startową może mieć dron klasy C0?|Mniej niż 250 g|Mniej niż 900 g|Mniej niż 500 g|Mniej niż 100 g||c0|
+O|2019/945, część 2 pkt 1|Jaką masę startową może mieć dron klasy C1, jeśli nie spełnia limitu energii 80 J?|Mniej niż 900 g|Mniej niż 250 g|Mniej niż 2 kg|Mniej niż 4 kg||c1|
+O|2019/945, część 4 pkt 1|Jaką masę startową może mieć dron klasy C3?|Mniej niż 25 kg|Mniej niż 4 kg|Mniej niż 10 kg|Mniej niż 50 kg||c3|
+O|2019/945, część 5 pkt 3|Co wyróżnia drony klasy C4?|Brak automatycznych trybów sterowania poza stabilizacją|Obowiązkowy spadochron|Tryb niskiej prędkości do 3 m/s|Masa poniżej 250 g|To głównie modele latające.|c4|
+O|2019/945, część 1 pkt 1|Oznaczenia od C0 do C4 to:|Klasy dronów dla kategorii otwartej|Pojemności akumulatorów|Rodzaje stref geograficznych|Poziomy uprawnień pilota|Każda klasa ma w rozporządzeniu własne wymagania. Tu przykład dla C0.|c0|
+O|2019/947, art. 2 pkt 18|Kim jest osoba postronna?|Osobą nieuczestniczącą w operacji i nieznającą instrukcji bezpieczeństwa|Każdym poza samym pilotem|Osobą niepełnoletnią przebywającą w pobliżu lotu|Tylko osobą, która sprzeciwiła się lotowi||d18|
+O|2019/947, art. 2 pkt 3|Co decyduje, że grupa ludzi jest „zgromadzeniem osób”?|Brak możliwości rozejścia się z powodu zagęszczenia|Liczba powyżej 12 osób|Zgłoszenie imprezy masowej w gminie|Przebywanie na terenie ogrodzonym||d3|
+O|2019/947, UAS.OPEN.060 pkt 2 lit. g|Jakie światło musi mieć dron podczas lotu w nocy?|Zielone migające|Czerwone stałe|Białe migające|Pomarańczowe stałe|Ułatwia odróżnienie drona od załogowego statku powietrznego.|o62g|
+O|2019/947, art. 2 pkt 24|Gdzie musi znajdować się obserwator BSP pomagający pilotowi w kategorii otwartej?|Obok pilota|Do 1 km od pilota|Pod dronem|W dowolnym miejscu z łącznością radiową||d24|
+O|2019/947, art. 2 pkt 24|Jak obserwator BSP może obserwować drona?|Bez pomocy przyrządów, np. lornetki|Przez lornetkę|Przez lunetę ze statywem|Wyłącznie na podglądzie z kamery||d24|
+O|2019/947, UAS.OPEN.060 pkt 2 lit. b|Kto decyduje o przerwaniu lotu, gdy pojawia się zagrożenie?|Pilot, który ma obowiązek przerwać lot|Zleceniodawca nagrania|Operator po konsultacji z ULC|Obserwator w drodze pisemnej||o62b|
+O|2019/947, UAS.OPEN.060 pkt 3|Wykonujesz lot i widzisz w pobliżu akcję służb ratunkowych. Co robisz?|Nie latam w jej rejonie bez zgody służb|Nagrywam ją z minimum 30 m|Podlatuję, aby pomóc w rozpoznaniu|Wznoszę się powyżej 120 m||o63|
+O|2019/947, UAS.OPEN.060 pkt 1 lit. a|Co musi mieć przy sobie pilot podczas lotu?|Potwierdzenie posiadanych kompetencji|Papierową wersję rozporządzenia|Zaświadczenie lekarskie klasy 1|Fakturę zakupu drona||o61a|
+O|2019/947, UAS.OPEN.050 pkt 3|Ilu pilotów wyznacza operator do każdego lotu w kategorii otwartej?|Jednego|Dwóch|Tylu, ile jest aparatur|Jednego na każde 500 m dystansu||o53|
+O|2019/947, UAS.OPEN.060 pkt 1 lit. e|Czy pilot może latać z ładunkiem zwiększającym masę ponad MTOM?|Nie, masa nie może przekroczyć MTOM|Tak, do 10% ponad MTOM|Tak, jeśli wieje poniżej 5 m/s|Tak, jeśli lot trwa do 5 minut||o61e|
+O|2019/947, art. 2 pkt 22|Co oznacza skrót MTOM?|Maksymalną masę startową|Minimalny czas operacji|Maksymalny zasięg transmisji|Masę własną bez akumulatora|Obejmuje także ładunek i paliwo lub akumulator.|d22|
+O|2019/947, art. 2 pkt 17|Dron przelatuje sam po zaplanowanej trasie, a pilot może w każdej chwili przejąć sterowanie. To lot:|Automatyczny|Autonomiczny|Certyfikowany|BVLOS|W locie autonomicznym pilot nie może interweniować.|d17|
+O|2019/947, art. 14 ust. 5 lit. a|Kto rejestruje się w kategorii otwartej ze względu na masę drona?|Operator drona o masie co najmniej 250 g|Operator drona o masie co najmniej 100 g|Tylko operator drona powyżej 900 g|Tylko operator drona powyżej 4 kg||a14m|!
+O|2019/947, art. 14 ust. 5 lit. a|Dron waży 249 g, ma kamerę i nie jest zabawką. Czy operator musi się zarejestrować?|Tak, bo dron może rejestrować dane osobowe|Nie, bo dron waży poniżej 250 g|Nie, jeśli lata rekreacyjnie|Tak, ale tylko przy lotach nocnych||a14c|!
+O|2019/947, art. 14 ust. 8|Gdzie umieszcza się numer rejestracyjny operatora?|Na każdym dronie, którym lata|Wyłącznie na aparaturze|Na kamizelce pilota|Wyłącznie na walizce transportowej||a148|
+O|EASA, AMC do art. 14|Czego nie należy umieszczać na dronie razem z numerem operatora?|Trzech tajnych znaków z końca numeru|Kodu kraju POL|Pierwszych cyfr numeru|Numeru w formie naklejki|Tajne znaki służą do sprawdzenia numeru, np. przy zdalnej identyfikacji.||
+O|2019/947, art. 14 ust. 6|W ilu państwach UE operator może być jednocześnie zarejestrowany?|W jednym|W dwóch|W każdym, w którym lata|W trzech||a146|
+O|2019/947, UAS.OPEN.060 pkt 1 lit. d|Kto odpowiada za to, że drony C1, C2 i C3 latają z włączoną zdalną identyfikacją?|Operator i pilot|Wyłącznie producent|Prezes ULC|Sprzedawca drona|Pilot sprawdza przed lotem, czy system jest aktywny i aktualny. ULC wskazuje, że zapewnia to także operator.|o61d|
+O|ULC, zdalna identyfikacja|Które dane nadaje system bezpośredniej zdalnej identyfikacji?|Numer operatora, numer seryjny i pozycję drona|Imię, nazwisko i PESEL pilota|Obraz z kamery drona|Numer polisy OC i adres operatora||iN|
+O|ULC, zdalna identyfikacja|Która klasa jest zwolniona z wymogu zdalnej identyfikacji?|C0|C1|C2|C3|Zwolniona jest też klasa C4.|i0|
+O|EASA, GM do UAS.OPEN.040|Podczas lotu w A3 w obszar wchodzi osoba postronna. Jaki dystans należy zachować co najmniej?|30 m i nie mniej niż wysokość lotu|5 m niezależnie od wysokości|10 m, jeśli dron jest w zawisie|1 m na każdy kilogram masy|EASA zaleca w takiej sytuacji co najmniej 30 m i zarazem nie mniej niż wynosi wysokość lotu.||
+O|2019/947, UAS.OPEN.060 pkt 1 lit. b|Kiedy pilot sprawdza aktualne informacje o strefach geograficznych?|Przed każdym lotem|Raz w miesiącu|Tylko przed lotem w mieście|Tylko po aktualizacji drona||o61b|
+1|2019/947, UAS.STS-01.040 pkt 2 lit. f|Czy podczas operacji STS-01 pilot może przekazać sterowanie na inne stanowisko?|Nie|Tak, zawsze|Tak, po uprzedzeniu obserwatora|Tak, powyżej 50 m|CMU to jednostka sterująco-monitorująca, czyli stanowisko sterowania dronem.|s4f|!
+O|2019/947, art. 5 ust. 1|Kiedy lot wypada z kategorii otwartej do szczególnej?|Gdy nie jest spełniony choć jeden warunek kategorii otwartej|Gdy pilot otrzymuje wynagrodzenie|Gdy dron ma więcej niż jedną kamerę|Gdy lot trwa ponad 30 minut||a51|
+2|2019/947, UAS.OPEN.030 pkt 1|Jaka jest w A2 podstawowa minimalna odległość pozioma od osób postronnych?|30 m|5 m|50 m|150 m||o31|
+2|2019/947, UAS.OPEN.030 pkt 1|Do ilu metrów można zmniejszyć odległość od osób w A2 przy włączonym trybie niskiej prędkości?|Do 5 m|Do 1 m|Do 10 m|Do 15 m|Po ocenie pogody, osiągów drona i separacji obszaru.|o31b|
+2|2019/945, część 3 pkt 9|Jaką prędkość ogranicza tryb niskiej prędkości drona C2?|Do 3 m/s|Do 5 m/s|Do 10 m/s|Do 19 m/s||c2s|
+2|2019/947, UAS.OPEN.030 pkt 3|Jakiej klasy drona używa się w podkategorii A2?|C2|C3|C4|C6||o33|
+2|2019/945, część 3 pkt 1|Jaką masę startową może mieć dron klasy C2?|Mniej niż 4 kg|Mniej niż 900 g|Mniej niż 2 kg|Mniej niż 25 kg||c2|
+2|2019/947, UAS.OPEN.030 pkt 1|Czy w podkategorii A2 wolno przelatywać nad osobami postronnymi?|Nie|Tak, powyżej 30 m|Tak, w trybie niskiej prędkości|Tak, ale tylko nad pojedynczymi osobami||o31|
+2|EASA, GM do UAS.OPEN.030|Na czym polega zasada 1:1?|Odległość od osób jest nie mniejsza niż wysokość lotu|Na jednego pilota przypada jeden obserwator|Jeden lot wykonuje się na jednym akumulatorze|Prędkość w m/s równa się odległości w metrach|To zalecenie EASA: im wyżej lecisz, tym dalej może spaść dron, więc odległość ma być co najmniej równa wysokości.||
+2|EASA, GM do UAS.OPEN.030|Lecisz dronem C2 na wysokości 60 m. Jaką odległość od osób postronnych wskazuje zasada 1:1?|60 m|30 m|5 m|120 m|Zasada 1:1 zaleca odległość równą wysokości, czyli 60 m. Samo minimum 30 m byłoby tu za małe.||
+2|2019/947, UAS.OPEN.030 pkt 1|Lecisz w A2 na 20 m bez trybu niskiej prędkości. Jaka jest minimalna odległość od osób postronnych?|30 m|20 m|5 m|10 m|Zasada 1:1 dałaby 20 m, ale bez trybu niskiej prędkości granicą jest 30 m.|o31|!
+2|2019/947, UAS.OPEN.030 pkt 2 lit. c|Ile pytań co najmniej ma dodatkowy egzamin teoretyczny A2?|30|20|40|60||o32c|
+2|2019/947, UAS.OPEN.030 pkt 2 lit. c|Jaki jest próg zaliczenia egzaminu A2?|75%|50%|65%|85%||o32c|
+2|2019/947, UAS.OPEN.030 pkt 2 lit. c|Jakie tematy obejmuje dodatkowy egzamin A2?|Meteorologię, osiągi drona i ograniczanie ryzyka na ziemi|Budowę silników spalinowych i radiotelefonię|Prawo pracy, podatki i prawo autorskie|Nawigację gwiezdną i procedury IFR||o32t|
+2|2019/947, UAS.OPEN.030 pkt 2 lit. b|Co trzeba zrobić przed podejściem do egzaminu A2?|Zdać A1/A3 i odbyć samodzielne szkolenie praktyczne|Uzyskać certyfikat LUC|Wylatać 100 godzin pod nadzorem|Ukończyć szkolenie STS-01|Kolejność jest ściśle określona: egzamin online A1/A3, samokształcenie praktyczne, potem egzamin A2.|o32b|
+2|2019/947, UAS.OPEN.030 pkt 2 lit. b|Gdzie wykonuje się samodzielne szkolenie praktyczne do A2?|W warunkach podkategorii A3|W centrum miasta|W strefie CTR|Wyłącznie w hali||o32b|
+2|2019/947, UAS.OPEN.070 pkt 1|Jak długo ważny jest certyfikat kompetencji A2?|5 lat|1 rok|2 lata|10 lat||o71|
+2|2019/947, UAS.OPEN.040 pkt 4 lit. c|Pilot ma tylko A1/A3 i drona klasy C2. Gdzie może nim latać?|W podkategorii A3|W podkategorii A2|W podkategorii A1|W STS-01|Ten zapis dotyczy podkategorii A3, do której wystarczą kompetencje A1/A3. W A2 potrzebny jest dodatkowy certyfikat.|o44|!
+2|2019/947, UAS.OPEN.030 pkt 1|Co należy ocenić przed zbliżeniem się w A2 na mniej niż 30 m do osób?|Pogodę, osiągi drona i separację obszaru|Wartość drona i zakres polisy|Wiek osób i cel ich pobytu|Liczbę zdjęć do wykonania||o31b|
+2|2019/947, UAS.OPEN.050 pkt 7|Co jest warunkiem uczestnictwa osoby w operacji w A2 lub A3?|Poinformowanie o ryzyku i wyraźna zgoda|Ukończone 18 lat|Posiadanie kompetencji A1/A3|Wykupienie polisy NNW||o57|
+2|Wiedza praktyczna|Jak wiatr w plecy zmienia odległość upadku drona po awarii napędu?|Wydłuża ją zgodnie z kierunkiem wiatru|Skraca ją do zera|Nie ma na nią wpływu|Zmienia ją tylko dla dronów powyżej 25 kg|Spadający dron jest znoszony przez wiatr, więc przy wietrze w kierunku lotu upadnie dalej.||
+2|Wiedza praktyczna|Jak zmniejszyć energię uderzenia drona w ziemię?|Lecieć wolniej, niżej i lżejszym dronem|Zwiększyć wysokość lotu|Dodać ładunek dla stabilności|Zwiększyć prędkość przelotu|Mniejsza masa, prędkość i wysokość to mniejsza energia w chwili uderzenia.||
+2|Wiedza praktyczna|Od czego energia kinetyczna drona zależy najsilniej?|Od prędkości|Od koloru obudowy|Od pojemności akumulatora|Od częstotliwości łącza|Rośnie z kwadratem prędkości, a z masą tylko liniowo.||
+2|Wiedza praktyczna|Dron zwiększa prędkość z 5 do 10 m/s. Jak zmienia się jego energia kinetyczna?|Rośnie czterokrotnie|Rośnie dwukrotnie|Nie zmienia się|Rośnie ośmiokrotnie|Energia rośnie z kwadratem prędkości, więc dwa razy szybciej to cztery razy więcej energii.||
+2|2019/947, UAS.OPEN.030 pkt 1|Do czego służy tryb niskiej prędkości w dronie C2?|Umożliwia bezpieczniejszy lot bliżej osób|Wydłuża zasięg transmisji|Pozwala przekroczyć 120 m|Zastępuje egzamin A2||o31b|
+2|2019/947, UAS.OPEN.060 pkt 1 lit. c|Co zrobić przed lotem w A2 w miejscu, gdzie mogą pojawić się przechodnie?|Wyznaczyć i zabezpieczyć obszar oraz drogę odejścia|Wystartować i ostrzegać ludzi z powietrza|Wyłączyć zdalną identyfikację|Zwiększyć czułość drążków||o61c|
+2|2019/947, UAS.OPEN.030 pkt 3|Pilot z A2 chce latać dronem 1,5 kg bez klasy, 40 m od przechodniów. Czy może?|Nie, w A2 wymagana jest klasa C2|Tak, bo zachowuje ponad 30 m|Tak, ale tylko w dzień|Tak, jeśli włączy tryb wolny|Okres przejściowy dla dronów bez klasy zakończył się 31 grudnia 2023 r.|o33|!
+1|2019/947, dodatek 1, rozdział I|Czego dotyczy scenariusz STS-01?|VLOS nad kontrolowanym obszarem w środowisku zaludnionym|BVLOS nad kontrolowanym obszarem w terenie słabo zaludnionym|VLOS nad zgromadzeniami osób|BVLOS w strefach kontrolowanych lotnisk||s0|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. f|Jakiej klasy drona wymaga STS-01?|C5|C6|C4|C2||s2f|
+1|2019/947, UAS.STS-01.010 pkt 1|Jaka jest maksymalna wysokość lotu w STS-01?|120 m od najbliższego punktu powierzchni ziemi|50 m od najbliższego punktu powierzchni ziemi|150 m od miejsca startu|120 m nad poziomem morza||s11|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. d|Jaka jest granica prędkości względem ziemi w STS-01 dla drona bez uwięzi?|Mniej niż 5 m/s|Mniej niż 3 m/s|Mniej niż 10 m/s|Mniej niż 19 m/s||s2d|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c|O ile co najmniej w STS-01 obszar przestrzeni bezpieczeństwa wykracza poza obszar przestrzeni lotu?|10 m|5 m|30 m|50 m||s2b|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Jaki bufor ryzyka naziemnego obowiązuje w STS-01 dla drona do 10 kg przy locie do 30 m?|10 m|5 m|15 m|25 m||s2t|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Jaki bufor ryzyka naziemnego obowiązuje w STS-01 dla drona do 10 kg przy locie do 60 m?|15 m|10 m|30 m|60 m||s2t|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Jaki bufor ryzyka naziemnego obowiązuje w STS-01 dla drona do 10 kg przy locie do 90 m?|20 m|10 m|45 m|90 m||s2t|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Jaki bufor ryzyka naziemnego obowiązuje w STS-01 dla drona do 10 kg przy locie do 120 m?|25 m|10 m|60 m|120 m||s2t|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Jaki bufor ryzyka naziemnego obowiązuje w STS-01 dla drona powyżej 10 kg przy locie do 30 m?|20 m|10 m|30 m|45 m||s2t|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Jaki bufor ryzyka naziemnego obowiązuje w STS-01 dla drona powyżej 10 kg przy locie do 120 m?|60 m|25 m|45 m|120 m||s2t|!
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Od czego zależy wielkość bufora ryzyka naziemnego w STS-01 (dron bez uwięzi)?|Od wysokości lotu i masy startowej|Od wieku pilota i pory dnia|Od liczby obserwatorów|Od rozdzielczości kamery||s2t|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c|Jaki promień ma kontrolowany obszar naziemny dla drona na uwięzi w STS-01?|Długość uwięzi plus 5 m|Długość uwięzi minus 5 m|Dwukrotność długości uwięzi|Zawsze 30 m||s2u|
+1|2019/947, UAS.STS-01.030 pkt 2|Z czego składa się kontrolowany obszar naziemny w STS-01?|Obszaru lotu, obszaru bezpieczeństwa i bufora ryzyka|Miejsca startu i miejsca lądowania|Strefy DRA-R i strefy DRA-I|Obszaru lotu i stanowiska pilota||s2k|
+1|2019/947, art. 2 pkt 21|Kto może przebywać na kontrolowanym obszarze naziemnym?|Wyłącznie osoby uczestniczące w operacji|Każdy, kto ukończył 14 lat|Osoby postronne w kaskach|Mieszkańcy sąsiednich budynków||d21|
+1|2019/947, UAS.STS-01.010 pkt 3|O ile przestrzeń operacyjna w STS-01 może maksymalnie przekroczyć dozwoloną wysokość lotu?|O 30 m|O 10 m|O 50 m|Nie może jej przekroczyć||s13|
+1|2019/947, UAS.STS-01.010 pkt 4|Czy w STS-01 można przewozić materiały niebezpieczne?|Nie|Tak, do 1 kg|Tak, za zgodą właściciela terenu|Tak, poniżej 30 m||s14|
+1|2019/947, UAS.STS-01.040 pkt 2 lit. e|Czy w STS-01 pilot może sterować dronem z jadącego pojazdu?|Nie|Tak, poniżej 30 km/h|Tak, jeśli prowadzi inna osoba|Tak, w terenie niezabudowanym||s4e|
+1|2019/947, UAS.STS-01.040 pkt 2 lit. d|Iloma dronami naraz może sterować pilot w STS-01?|Jednym|Dwoma|Trzema|Dowolną liczbą||s4d|
+1|2019/945, część 16 pkt 5|Do czego służy system przerwania lotu (FTS) w dronie C5?|Wymusza zakończenie lotu, aby dron nie opuścił obszaru|Automatycznie robi zdjęcie miejsca zdarzenia|Wydłuża lot przy słabym akumulatorze|Zwiększa zasięg sygnału||c5f|
+1|2019/945, część 16 pkt 4|Jaką wartość ma tryb niskiej prędkości drona klasy C5?|Nie więcej niż 5 m/s|Nie więcej niż 3 m/s|Nie więcej niż 10 m/s|Nie więcej niż 19 m/s||c5s|
+1|2019/947, dodatek 1, załącznik A pkt 1 lit. a|Ile pytań co najmniej liczy egzamin teoretyczny STS dla osoby bez certyfikatu A2?|40|20|30|60||x40|
+1|2019/947, dodatek 1, załącznik A pkt 1 lit. b|Ile pytań co najmniej liczy egzamin teoretyczny STS dla osoby z certyfikatem A2?|30|10|20|40||x30|!
+1|2019/947, dodatek 1, załącznik A pkt 1 lit. c|Jaki jest próg zaliczenia egzaminu teoretycznego STS?|75%|60%|80%|90%||x75|
+1|2019/947, UAS.STS-01.020 pkt 3|Jak długo ważny jest certyfikat wiedzy teoretycznej do STS?|5 lat|2 lata|3 lata|Bezterminowo||s23|
+1|2019/947, UAS.STS-01.030 pkt 1|Który dokument operator opracowuje przed operacjami STS?|Instrukcję operacyjną|Dziennik budowy|Plan zagospodarowania terenu|Operat szacunkowy||s31|
+1|2019/947, UAS.STS-01.020 pkt 1 lit. a|Pilot traci drona z oczu za budynkiem w STS-01. Co to oznacza?|Naruszenie warunku VLOS, trzeba natychmiast odzyskać kontakt|Dopuszczalny lot BVLOS do 1 km|Automatyczne przejście do STS-02|Zwykłą sytuację, jeśli działa podgląd||s2a|
+1|2019/947, UAS.STS-01.030 pkt 8|Kiedy kontrolowany obszar naziemny musi być zabezpieczony?|Przed startem i przez cały czas operacji|Dopiero po starcie|Tylko podczas lądowania|Tylko przy locie poniżej 30 m||s38|
+1|2019/947, UAS.STS-01.040 pkt 2 lit. a|Osoba postronna wchodzi na kontrolowany obszar naziemny. Co robi pilot?|Przerywa lub wstrzymuje operację w bezpieczny sposób|Kontynuuje lot powyżej 30 m|Przelatuje nad nią, aby ją ostrzec|Zwiększa prędkość, by szybciej skończyć||s4a|
+2S|2019/947, dodatek 1, rozdział II|Czego dotyczy scenariusz STS-02?|BVLOS nad kontrolowanym obszarem w środowisku słabo zaludnionym|VLOS nad kontrolowanym obszarem w środowisku zaludnionym|BVLOS nad zgromadzeniami osób|VLOS powyżej 120 m w strefie CTR||t0|
+2S|2019/947, UAS.STS-02.020 pkt 8 lit. a|Jakiej klasy drona wymaga STS-02?|C6|C5|C3|C4||t8|
+2S|2019/947, UAS.STS-02.020 pkt 5|Jaka jest maksymalna odległość drona od pilota w STS-02 bez obserwatorów?|1 km|500 m|2 km|5 km||t5|
+2S|2019/947, UAS.STS-02.020 pkt 6 lit. b|Jaka jest maksymalna odległość drona od pilota w STS-02 z obserwatorami przestrzeni powietrznej?|2 km|1 km|3 km|5 km||t6b|
+2S|2019/947, UAS.STS-02.020 pkt 6 lit. c|W jakiej odległości od najbliższego obserwatora może lecieć dron w STS-02?|Do 1 km|Do 500 m|Do 2 km|Do 3 km||t6c|!
+2S|2019/947, UAS.STS-02.020 pkt 6 lit. d|Jaka jest maksymalna odległość między obserwatorem przestrzeni powietrznej a pilotem w STS-02?|1 km|100 m|2 km|5 km||t6d|
+2S|2019/947, UAS.STS-02.020 pkt 3|Jaka minimalna widzialność w locie jest wymagana w STS-02?|Powyżej 5 km|Powyżej 1 km|Powyżej 2 km|Powyżej 10 km||t3|
+2S|2019/947, UAS.STS-02.020 pkt 5|Jak w STS-02 bez obserwatorów prowadzony jest dron poza zasięgiem wzroku?|Po wcześniej zaprogramowanej trasie|Wyłącznie ręcznie|Autonomicznie, bez możliwości ingerencji|Dowolnie, byle poniżej 50 m||t5b|!
+2S|2019/947, UAS.STS-02.020 pkt 4|Jak odbywa się start i odzyskanie drona w STS-02?|W zasięgu wzroku pilota, poza sytuacją awaryjną|Zawsze poza zasięgiem wzroku|Wyłącznie na lotnisku|Dowolnie, według uznania operatora||t4|
+2S|2019/947, UAS.STS-02.020 pkt 2|Nad jakim terenem musi leżeć cały kontrolowany obszar naziemny w STS-02?|Nad obszarem słabo zaludnionym|Nad centrum miasta|Nad obszarem gęsto zaludnionym|Wyłącznie nad wodą||t22|
+2S|2019/947, UAS.STS-02.010 pkt 1|Jaka jest maksymalna wysokość lotu w STS-02?|120 m|50 m|100 m|150 m||t11|
+2S|2019/947, UAS.STS-02.020 pkt 2 lit. c|Jak wyznacza się bufor ryzyka naziemnego w STS-02?|Według drogi drona po aktywacji systemu przerwania lotu|Według stałej tabeli z STS-01|Zawsze jako 10 m|Według liczby obserwatorów|Wartość bierze się z instrukcji producenta.|t2c|!
+2S|2019/947, UAS.STS-02.020 pkt 2 lit. b|O ile co najmniej w STS-02 obszar przestrzeni bezpieczeństwa wykracza poza obszar przestrzeni lotu?|10 m|1 m|50 m|100 m||t2b|
+2S|2019/945, część 17 pkt 1|Jaka jest maksymalna prędkość względem ziemi drona klasy C6 w locie poziomym?|Do 50 m/s|Do 5 m/s|Do 19 m/s|Do 100 m/s||c6|
+2S|2019/947, UAS.STS-02.050 pkt 3|Jakie jest główne zadanie obserwatora przestrzeni powietrznej?|Wypatrywanie ruchu i ostrzeganie pilota o zagrożeniu|Przejmowanie steru przy zmęczeniu pilota|Prowadzenie dokumentacji fotograficznej|Wydawanie zgody na lot w imieniu PAŻP||t50|
+2S|2019/947, UAS.STS-02.020 pkt 6 lit. e|Co musi działać między pilotem a obserwatorami w STS-02?|Niezawodna i skuteczna łączność|Wspólny podgląd z kamery termowizyjnej|Łącze satelitarne|Radiostacja lotnicza 121,500 MHz||t6e|
+2S|2019/947, art. 2 pkt 8|Co oznacza skrót BVLOS?|Lot poza zasięgiem widoczności wzrokowej|Lot w zasięgu widoczności wzrokowej|Lot według wskazań przyrządów|Lot z widokiem z pierwszej osoby||d8|
+2S|2019/947, UAS.STS-02.020 pkt 3|Widzialność spada do 3 km podczas lotu BVLOS w STS-02. Co robisz?|Kończę lot, bo wymagane jest ponad 5 km|Kontynuuję z włączonym światłem|Obniżam lot do 50 m i kontynuuję|Kontynuuję, jeśli mam jednego obserwatora||t3|
+2S|PAŻP, kiedy muszę mieć misję|Co trzeba zrobić w Polsce przed lotem BVLOS?|Złożyć plan misji i uzyskać jego akceptację|Tylko powiadomić sąsiadów|Uzyskać zgodę wójta|Wyłącznie zrobić check-in po locie|PAŻP wymienia go wśród lotów, które wymagają planu misji i uzyskania zgody.|kB|
+S|2019/947, art. 3 lit. b|Jakie są podstawy wykonywania operacji w kategorii szczególnej?|Oświadczenie STS, zezwolenie albo certyfikat LUC|Wyłącznie certyfikat A2|Wyłącznie ubezpieczenie OC|Zgłoszenie w urzędzie gminy|Osobną ścieżką jest certyfikat LUC z odpowiednimi uprawnieniami.|a3b|
+S|2019/947, art. 14 ust. 5 lit. b|Kto musi się zarejestrować w kategorii szczególnej?|Każdy operator, niezależnie od masy drona|Tylko operator drona powyżej 250 g|Tylko operator drona powyżej 25 kg|Tylko przedsiębiorca||a14b|
+S|2019/947, UAS.SPEC.020 pkt 4|Kiedy operator może rozpocząć operacje na podstawie oświadczenia STS?|Po otrzymaniu potwierdzenia jego przyjęcia i kompletności|Od razu po wydrukowaniu oświadczenia|Po 12 miesiącach od złożenia|Po uzyskaniu certyfikatu LUC||p24|
+S|ULC, kategoria szczególna|Gdzie składa się w Polsce oświadczenie o operacji STS?|Przez konto w systemie na drony.gov.pl|W urzędzie skarbowym|W komendzie policji|W siedzibie EASA|ULC przyjmuje oświadczenia przez konto operatora w Krajowym Systemie Informacji Dronowej (drony.gov.pl).||
+S|2019/947, art. 5 ust. 2|Do czego służy metodyka SORA?|Do oceny ryzyka operacji|Do rejestracji operatorów|Do kalibracji kompasu|Do wyliczania podatku|SORA to uznana metoda wykonania oceny ryzyka, której wymaga ten przepis.|a52|
+S|2019/947, art. 11|Co to jest PDRA?|Predefiniowana ocena ryzyka|Podręcznik drona rolniczego|Pozwolenie na radiostację|Protokół transmisji danych|PDRA to gotowa ocena ryzyka dla typowej operacji. Operator dopasowuje się do niej zamiast robić pełną SORA.||
+S|2019/947, art. 2 pkt 9|Czym jest LUC?|Certyfikatem operatora lekkich systemów bezzałogowych|Licencją kontrolera ruchu|Klasą drona do lotów nocnych|Rodzajem strefy geograficznej|Uprawnia operatora m.in. do samodzielnego zatwierdzania operacji.|d9|
+S|2019/947, art. 18 lit. d|Kto w Polsce wydaje zezwolenia na operacje w kategorii szczególnej?|Prezes ULC|Prezes PAŻP|EASA|Minister Obrony Narodowej|To zadanie właściwego organu, a w Polsce jest nim Prezes ULC.|a18|
+S|ULC, NSTS|Czy w 2026 r. można rozpocząć operację na podstawie krajowego scenariusza NSTS?|Nie, scenariusze NSTS wygasły z końcem 2025 r.|Tak, bez ograniczeń|Tak, ale tylko NSTS-01|Tak, jeśli dron ma klasę C5|Krajowe scenariusze były rozwiązaniem przejściowym. Od 1 stycznia 2026 r. zostają STS, zezwolenie lub LUC.||
+S|ULC, NSTS|Czy uprawnienia NSTS automatycznie zamieniły się w STS?|Nie, nie było automatycznej konwersji|Tak, z dniem 1 stycznia 2026 r.|Tak, dla lotów VLOS|Tak, po opłaceniu składki|ULC informował, że nie ma automatycznej zamiany. Uprawnienia STS trzeba uzyskać osobno.||
+S|2019/947, UAS.SPEC.050 pkt 1 lit. g|Jak długo co najmniej operator przechowuje zapisy o operacjach w kategorii szczególnej?|3 lata|6 miesięcy|1 rok|10 lat||p5g|
+S|2019/947, art. 2 pkt 28|Co to jest „przestrzeń lotu”?|Przestrzeń, w której dron leci zgodnie z planem|Mapa topograficzna rejonu|Obszar zasięgu sieci komórkowej|Strefa wokół lotniska||d28|
+S|2019/947, art. 2 pkt 32|Z czego składa się przestrzeń operacyjna?|Z przestrzeni lotu i przestrzeni bezpieczeństwa|Z bufora ryzyka i stanowiska pilota|Ze strefy CTR i strefy TMA|Z miejsca startu i trasy powrotnej||d32|
+S|2019/947, UAS.STS-01.040 pkt 2 lit. g|Dron wylatuje poza przestrzeń lotu, ale jest w przestrzeni bezpieczeństwa. Co stosujesz?|Procedury bezpieczeństwa na wypadek odchyleń od normy|Zwykłe procedury i kontynuację zadania|Procedurę zmiany operatora|Procedurę ładowania akumulatora||s4g|!
+S|2019/947, UAS.STS-01.040 pkt 2 lit. h|Dron opuszcza przestrzeń operacyjną. Jakie procedury stosujesz?|Awaryjne|Normalne|Serwisowe|Szkoleniowe||s4h|!
+S|2019/947, UAS.STS-01.030 pkt 4|Do czego służy plan działań w sytuacjach awaryjnych (ERP)?|Do ograniczenia skutków po zdarzeniu|Do planowania kosztów zlecenia|Do ustawiania parametrów kamery|Do ewidencji akumulatorów||s34|
+S|Wytyczne ULC 7/2024|Co powinien nosić pilot w kategorii szczególnej?|Kamizelkę lub odzież pozwalającą go zidentyfikować|Kombinezon ognioodporny|Mundur operatora lotniska|Spadochron osobisty|Wytyczne ULC wymagają w tej kategorii kamizelki lub innej odzieży identyfikującej pilota.||
+S|2019/947, art. 5 ust. 1|Czy w kategorii szczególnej wolno latać rekreacyjnie?|Tak, zarówno rekreacyjnie, jak i komercyjnie|Nie, tylko komercyjnie|Nie, tylko na zlecenie państwa|Tak, ale tylko w weekendy|O kategorii decyduje spełnienie warunków kategorii otwartej, a nie cel lotu.|a51|
+S|2019/947, UAS.SPEC.060 pkt 1 lit. a|Czy pilot w kategorii szczególnej może latać pod wpływem alkoholu?|Nie, nigdy|Tak, do 0,2 promila|Tak, jeśli jest obserwator|Tak, jeśli lot jest automatyczny||p6a|
+S|2019/947, art. 6 ust. 1 lit. b|Która operacja należy do kategorii certyfikowanej?|Przewóz ludzi dronem|Filmowanie wesela dronem C2|Lot szkoleniowy w A3|Inspekcja dachu w STS-01||a6|
+Z|PAŻP za wytycznymi ULC nr 4/2025|Co oznacza strefa DRA-P?|Strefę zakazaną|Strefę informacyjną|Strefę ograniczoną|Strefę parkowania dronów||gP|
+Z|PAŻP za wytycznymi ULC nr 4/2025|Co oznacza strefa DRA-R?|Strefę ograniczoną|Strefę zakazaną|Strefę rekreacyjną|Strefę radiową||gR|
+Z|PAŻP za wytycznymi ULC nr 4/2025|Co oznacza strefa DRA-I?|Strefę informacyjną|Strefę zakazaną|Strefę przemysłową|Strefę lotów instrumentalnych||gI|
+Z|PAŻP za wytycznymi ULC nr 4/2025|Co określa strefa DRA-T?|Wymagania techniczne dla drona|Trasy lotnictwa wojskowego|Tereny treningowe dla początkujących|Tymczasowy zakaz fotografowania||gT|
+Z|PAŻP, podręcznik PansaUTM|Co jest warunkiem lotu w strefie DRA-U?|Korzystanie ze zweryfikowanych usług w tej strefie|Lot wyłącznie poniżej 30 m|Posiadanie licencji samolotowej|Lot wyłącznie w dni robocze|Podręcznik PansaUTM opisuje DRA-U jako strefę, w której lata się tylko przy wsparciu zweryfikowanych usług i na warunkach PAŻP.||!
+Z|PAŻP za wytycznymi ULC nr 4/2025|Od kogo uzyskuje się zgodę na lot w strefie DRA-R?|Od PAŻP lub podmiotu, na którego wniosek ją wyznaczono|Zawsze od Prezesa ULC|Od właściciela najbliższej działki|Od EASA||gR|
+Z|PAŻP za wytycznymi ULC nr 4/2025|Co oznacza litera L w nazwie DRA-RL?|Niskie prawdopodobieństwo uzyskania zgody|Lot w zasięgu lotniska|Strefę dla lekkich dronów|Lot dozwolony bez zgody||gL|
+Z|PAŻP za wytycznymi ULC nr 4/2025|W której strefie prawdopodobieństwo uzyskania zgody jest wysokie?|DRA-RH|DRA-RM|DRA-RL|DRA-P||gH|
+Z|Prawo lotnicze, art. 156h ust. 1|Kto wyznacza w Polsce strefy geograficzne dla dronów?|PAŻP|ULC|Policja|Urząd gminy||lh|
+Z|PAŻP za wytycznymi ULC nr 4/2025|Kto może latać w strefie DRA-P?|Tylko uprawnione służby na warunkach PAŻP|Każdy pilot z certyfikatem A2|Każdy operator z polisą OC|Piloci dronów poniżej 250 g|Po słowach „z wyjątkiem” przepis wymienia służby, m.in. Policję, Straż Graniczną i Straż Pożarną.|gP|!
+Z|PAŻP, strefy geograficzne|W jakiej aplikacji zgłasza się lot (check-in)?|DroneTower|Flightradar24|Mapy Google|e-TOLL||gD|
+Z|Prawo lotnicze, art. 156a ust. 2|Kiedy należy zrobić check-in?|Przed każdym lotem|Raz dziennie po zakończeniu lotów|Tylko w strefie CTR|Tylko dla drona powyżej 4 kg|Obowiązek dotyczy zamiaru wykonania operacji, więc zgłasza się każdy lot i zawsze przed startem.|l2|
+Z|PAŻP, koordynacja lotów|Co zrobić w DroneTower po wylądowaniu?|Zakończyć check-in|Usunąć aplikację|Wysłać nagranie do PAŻP|Nic, check-in wygasa dopiero po tygodniu||kE|
+Z|PAŻP, koordynacja lotów|W aplikacji pojawia się polecenie kontrolera, aby zakończyć lot. Co robisz?|Potwierdzam i bezzwłocznie ląduję|Kończę zadanie, a potem ląduję|Ignoruję, jeśli mam zaakceptowaną misję|Wznoszę się powyżej 120 m||kT|
+Z|PAŻP, koordynacja lotów|Jakie kompetencje minimum musi mieć pilot w strefie DRA-R CTR?|A1/A3|A2|STS-01|Licencję PPL||kA|
+Z|PAŻP, koordynacja lotów|Jaką funkcję musi mieć dron latający w DRA-R CTR?|Fail-safe lub powrót do miejsca startu (RTH)|Kamerę termowizyjną|Transponder radarowy|Spadochron ratunkowy||kF|
+Z|PAŻP, koordynacja lotów|Co z telefonem pilota podczas lotu w CTR?|Ma być włączony, naładowany i dostępny dla kontrolera|Ma być w trybie samolotowym|Ma być wyłączony|Może pozostać w samochodzie||kP|
+Z|AIP Polska|Czym jest CTR?|Strefą kontrolowaną lotniska|Centralnym rejestrem dronów|Certyfikatem technicznym|Trasą lotów nocnych|CTR (control zone) to przestrzeń wokół lotniska, w której ruch prowadzi kontroler.||
+Z|AIP Polska|Czym jest ATZ?|Strefą ruchu lotniskowego|Automatyczną transmisją zdjęć|Agencją transportu|Strefą zakazaną nad obiektem|ATZ (aerodrome traffic zone) chroni ruch wokół lotniska niekontrolowanego.||
+Z|AIP Polska|Co w lotnictwie załogowym oznacza strefa D?|Strefę niebezpieczną|Strefę dronową|Strefę dostaw|Strefę dolotową|D pochodzi od danger. W takiej strefie mogą trwać np. strzelania.||
+Z|AIP Polska|Co oznacza strefa P w AIP Polska?|Strefę zakazaną|Strefę publiczną|Strefę patrolową|Strefę prywatną|P pochodzi od prohibited, czyli zakazany.||
+Z|AIP Polska|Co oznacza skrót MCTR?|Strefę kontrolowaną lotniska wojskowego|Miejskie centrum ruchu|Mobilną kontrolę techniczną|Małą strefę treningową|M oznacza military, a CTR strefę kontrolowaną lotniska.||
+Z|AIP Polska|Czym jest FIR Warszawa?|Rejonem informacji powietrznej|Strefą wokół lotniska Chopina|Systemem radarów wojskowych|Rejestrem pilotów|FIR (flight information region) obejmuje przestrzeń nad Polską, w której działa służba informacji powietrznej.||
+Z|PAŻP, AUP/UUP|Do czego służy AUP?|Do sprawdzenia planu aktywności stref na dany dzień|Do rejestracji operatora|Do pomiaru siły wiatru|Do aktualizacji oprogramowania drona|AUP (airspace use plan) publikuje się z wyprzedzeniem na dany dzień.||
+Z|PAŻP, AUP/UUP|Czym jest UUP?|Aktualizacją planu użytkowania przestrzeni na dany dzień|Uproszczoną umową z pilotem|Uprawnieniem do lotów próbnych|Urządzeniem pomiarowym|UUP (updated use plan) koryguje AUP już w trakcie dnia, którego dotyczy.||
+Z|AIP Polska|Czym jest NOTAM?|Komunikatem o zmianach i zagrożeniach ważnych dla lotów|Notatką serwisową z naprawy drona|Rodzajem prognozy opadów|Formularzem egzaminacyjnym|NOTAM ogłasza m.in. czasowe ograniczenia lotów, awarie i zagrożenia.||
+Z|Prawo o ochronie przyrody|Chcesz polatać w parku narodowym. Co musisz uzyskać?|Zgodę dyrektora parku|Zgodę wyłącznie leśniczego|Nic, wystarczy check-in|Zgodę Prezesa ULC|Parki mają zwykle także strefę DRA-R.||
+Z|Prawo lotnicze, art. 156h ust. 1|Czy właściciel działki może samodzielnie ustanowić nad nią strefę geograficzną?|Nie, strefy wyznacza PAŻP|Tak, tabliczką na ogrodzeniu|Tak, wpisem w księdze wieczystej|Tak, uchwałą wspólnoty||lh|
+Z|2019/947, UAS.OPEN.060 pkt 1 lit. b|Dron ma wgrane dane geo, a DroneTower pokazuje nową strefę. Czym się kierujesz?|Aktualnymi danymi PAŻP|Danymi zapisanymi w dronie|Mapą turystyczną|Tym, co mniej ogranicza lot|Liczą się informacje aktualne. Mapa zapisana w dronie może być przestarzała.|o61b|
+P|Prawo lotnicze, art. 156zb ust. 1|Jaki jest minimalny wiek pilota drona w kategorii otwartej w Polsce?|14 lat|12 lat|16 lat|18 lat|Unijna wartość podstawowa to 16 lat, Polska ją obniżyła.|lw|
+P|Prawo lotnicze, art. 156zb ust. 1|Jaki jest minimalny wiek pilota w kategorii szczególnej w Polsce?|14 lat|13 lat|16 lat|18 lat||lw|
+P|2019/947, art. 9 ust. 2 lit. c|Kiedy minimalny wiek pilota nie obowiązuje?|Przy locie pod bezpośrednim nadzorem uprawnionego pilota|Przy locie dronem C2 w A2|Przy locie w obecności dowolnej osoby dorosłej|Przy lotach poniżej 10 m||a92|
+P|2019/947, art. 9 ust. 1|Jaki jest podstawowy minimalny wiek pilota według przepisów UE?|16 lat|12 lat|14 lat|18 lat||a91|
+P|Prawo lotnicze|Kto sprawuje nadzór nad lotnictwem cywilnym w Polsce?|Prezes ULC|Prezes PAŻP|Szef Sztabu Generalnego|Główny Inspektor Transportu Drogowego|Prezes ULC jest organem nadzoru. PAŻP zarządza ruchem lotniczym, a nie nadzorem.||
+P|Prawo lotnicze|Kto bada wypadki i poważne incydenty lotnicze w Polsce?|PKBWL|PAŻP|GDDKiA|IMGW|PKBWL to Państwowa Komisja Badania Wypadków Lotniczych.||
+P|2018/1139|Czym jest EASA?|Agencją UE do spraw bezpieczeństwa lotniczego|Europejskim związkiem producentów dronów|Polskim urzędem kontroli lotów|Organizacją linii lotniczych|EASA to Agencja Unii Europejskiej ds. Bezpieczeństwa Lotniczego z siedzibą w Kolonii.||
+P|2019/947 i 2019/945|Które rozporządzenia UE są podstawą lotów dronami?|2019/947 i 2019/945|2019/974 i 2019/954|2016/679 i 2014/376|2009/125 i 2006/42|2019/947 określa zasady lotów, a 2019/945 wymagania dla dronów. 2019/974 i 2019/954 to celowo przestawione numery.||
+P|2019/947|Co reguluje rozporządzenie 2019/947?|Zasady i procedury eksploatacji dronów|Produkcję akumulatorów|Ceny usług lotniczych|Ochronę danych osobowych|Pełny tytuł mówi o przepisach i procedurach dotyczących eksploatacji bezzałogowych statków powietrznych.||
+P|2019/945|Co reguluje rozporządzenie 2019/945?|Wymagania techniczne i klasy dronów|Szkolenie kontrolerów ruchu|Kwoty kar za loty nocne|Wyznaczanie parków narodowych|To tu są klasy C0–C6 i wymagania, które musi spełnić producent.||
+P|Dz.U. 2025 poz. 1485, § 2 ust. 1|Których dronów dotyczy obowiązkowe OC operatora wprowadzone w Polsce w 2025 r.?|O masie od 250 g do 20 kg|O masie od 100 g do 5 kg|Tylko powyżej 25 kg|Wszystkich, także zabawek||u2|
+P|Dz.U. 2025 poz. 1485, § 4 ust. 1|Jaka jest minimalna suma gwarancyjna OC operatora drona od 250 g do 20 kg?|50 000 SDR|5 000 SDR|100 000 SDR|750 000 SDR||u4|
+P|Dz.U. 2025 poz. 1485, § 5|Od kiedy obowiązuje w Polsce OC dla operatorów dronów od 250 g do 20 kg?|Od 13 listopada 2025 r.|Od 1 stycznia 2024 r.|Od 27 lutego 2025 r.|Od 1 stycznia 2027 r.||u5|
+P|Dz.U. 2025 poz. 1485, § 2 ust. 1|Czego nie pokrywa OC operatora drona?|Uszkodzenia własnego drona|Szkody na cudzym samochodzie|Obrażeń osoby postronnej|Szkody na cudzym budynku|OC pokrywa odpowiedzialność wobec innych osób. Za własny sprzęt operator nie odpowiada sam przed sobą, do tego służy polisa casco.|u2|
+P|Prawo lotnicze, art. 209 ust. 1a|Kto odpowiada za posiadanie obowiązkowego OC?|Operator|Producent drona|Obserwator|Zleceniodawca||lo|
+P|376/2014, art. 4 ust. 7|W jakim czasie należy zgłosić zdarzenie podlegające obowiązkowemu zgłoszeniu?|Do 72 godzin|Do 14 dni|Do 30 dni|Do końca roku||z72|
+P|2019/947, art. 19 ust. 2|Kiedy zdarzenie z dronem w szczególności trzeba zgłosić?|Gdy doszło do śmierci, poważnego urazu lub udziału załogowego statku|Gdy akumulator rozładował się do 30%|Gdy karta pamięci uległa zapełnieniu|Gdy lot trwał krócej, niż planowano|Obowiązkowe są przede wszystkim zdarzenia ze śmiercią lub poważnym urazem oraz z udziałem załogowego statku powietrznego.|a19|
+P|2019/947, UAS.OPEN.060 pkt 2 lit. b|Komu dron zawsze ustępuje pierwszeństwa?|Załogowym statkom powietrznym|Tylko śmigłowcom ratunkowym|Tylko samolotom pasażerskim|Nikomu, jeśli ma check-in||o62v|
+P|2019/947, UAS.OPEN.060 pkt 2 lit. b|Słyszysz nisko lecący śmigłowiec. Co robisz?|Schodzę bardzo nisko lub ląduję|Wznoszę się, żeby lepiej go widzieć|Zawisam i nagrywam|Lecę w jego kierunku|EASA zaleca zejście poniżej 10 m i odstęp co najmniej 500 m albo lądowanie.|o62b|
+P|Wytyczne ULC 7/2024|W jakim czasie operator zgłasza zmianę swoich danych w rejestrze?|14 dni|3 dni|60 dni|12 miesięcy|Termin 14 dni podaje załącznik nr 2 do wytycznych.||
+P|2019/947, art. 2 pkt 2|Kim jest operator systemu bezzałogowego?|Osobą lub firmą eksploatującą drona|Zawsze osobą trzymającą aparaturę|Producentem drona|Pracownikiem PAŻP|Pilot i operator to często ta sama osoba, ale nie musi tak być.|d2|
+P|2019/947, art. 5 ust. 1|Czy cel zarobkowy sam w sobie wymaga kategorii szczególnej?|Nie, liczy się ryzyko operacji|Tak, zawsze|Tak, powyżej 1000 zł|Tak, przy umowie z firmą|Przepis wiąże kategorię z warunkami operacji. O zarobku nie ma w nim mowy.|a51|
+P|Prawo lotnicze, art. 156zd ust. 1|Kto może kontrolować pilota drona w Polsce?|Uprawnione służby, np. Policja|Dowolny przechodzień|Wyłącznie EASA|Producent aplikacji|Przepis wymienia m.in. Policję, Straż Graniczną i straże gminne.|vd|
+R|RODO, art. 4 pkt 1|Kiedy nagranie z drona podlega RODO?|Gdy można na nim zidentyfikować osoby|Gdy trwa dłużej niż 10 minut|Gdy wykonano je w 4K|Gdy lot odbył się w nocy|Loty czysto osobiste lub domowe mogą być wyłączone.|r4|
+R|RODO, art. 5 ust. 1 lit. c|Jak najlepiej ograniczyć ryzyko dla prywatności podczas filmowania?|Nagrywać tylko to, co potrzebne, i zamazywać twarze|Nagrywać z większej wysokości bez celu|Publikować materiał bez podpisu|Wyłączyć zdalną identyfikację||r5c|
+R|RODO, art. 12 ust. 3|W jakim terminie co do zasady odpowiada się na żądanie osoby, której dane dotyczą?|W ciągu miesiąca|W ciągu 24 godzin|W ciągu 6 miesięcy|W ciągu roku||r12|
+R|RODO, motyw 65|Kiedy można odmówić usunięcia nagrania mimo żądania osoby?|Gdy jest potrzebne do ustalenia lub obrony roszczeń|Gdy film zdobył dużo wyświetleń|Gdy usunięcie jest kłopotliwe|Gdy osoba nie zna numeru operatora||r17|!
+R|Prawo autorskie, art. 81|Co jest zasadą przy publikacji wizerunku rozpoznawalnej osoby z nagrania?|Potrzebna jest jej zgoda, poza wyjątkami|Zgoda nigdy nie jest potrzebna|Wystarczy zgoda PAŻP|Wystarczy podać nazwisko pilota|Wyjątki to m.in. osoba będąca tylko szczegółem większej całości.||!
+R|RODO, art. 5 ust. 1 lit. f|Co powinien zrobić operator przechowujący nagrania z danymi osobowymi?|Zabezpieczyć je przed dostępem osób nieuprawnionych|Udostępnić je na publicznym dysku|Przechowywać je bezterminowo|Wysłać kopię do ULC||r5f|
+R|Ochrona (security)|Jak chronić drona i aparaturę przed nieuprawnionym użyciem?|Hasłem, aktualizacjami i kontrolą dostępu|Naklejką z hasłem na obudowie|Pozostawieniem ich na widoku|Wyłączeniem aktualizacji|Hasła, aktualizacje i kontrola dostępu utrudniają przejęcie drona i danych.||
+B|Instrukcja producenta|Jakie jest napięcie nominalne jednego ogniwa LiPo?|3,7 V|1,2 V|1,5 V|5 V|3,7 V to wartość średnia podczas rozładowania ogniwa LiPo.||
+B|Instrukcja producenta|Jakie jest napięcie w pełni naładowanego standardowego ogniwa LiPo?|4,2 V|3,7 V|4,8 V|5,0 V|Standardowe ogniwo ładuje się do 4,2 V. Wyższe napięcie grozi pożarem, chyba że to ogniwo LiHV.||
+B|Instrukcja producenta|Jakie napięcie na ogniwo jest właściwe do dłuższego przechowywania LiPo?|Około 3,8 V|Około 3,0 V|Około 4,2 V|Około 2,5 V|Przy około 3,8 V ogniwo starzeje się najwolniej. Pełne puchnie, a puste może się uszkodzić.||
+B|Instrukcja producenta|Jakie napięcie nominalne ma pakiet LiPo 4S?|14,8 V|7,4 V|11,1 V|22,2 V|4 ogniwa × 3,7 V = 14,8 V.||
+B|Instrukcja producenta|Jakie napięcie ma w pełni naładowany standardowy pakiet LiPo 4S?|16,8 V|14,8 V|12,6 V|25,2 V|4 ogniwa × 4,2 V = 16,8 V.||
+B|Instrukcja producenta|Co oznacza „4S” na pakiecie?|Cztery ogniwa połączone szeregowo|Cztery ogniwa połączone równolegle|Cztery sekundy ładowania|Czwartą klasę bezpieczeństwa|S pochodzi od series (szeregowo). Połączenie równoległe oznacza litera P.||
+B|Instrukcja producenta|Pakiet 5000 mAh ładujesz prądem 1C. Ile to amperów?|5 A|0,5 A|1 A|50 A|1C to prąd równy pojemności: 5000 mAh = 5 Ah, więc 5 A.||
+B|Instrukcja producenta|Pakiet 2000 mAh ma oznaczenie 20C. Jaki prąd ciągły może oddać?|40 A|10 A|20 A|100 A|2 Ah × 20 = 40 A.||
+B|Instrukcja producenta|Ile energii ma pakiet 14,8 V i 5 Ah?|74 Wh|19,8 Wh|50 Wh|148 Wh|Napięcie mnoży się przez pojemność w amperogodzinach.||
+B|Instrukcja producenta|Co zrobić ze spuchniętym akumulatorem?|Wycofać z użycia i oddać do utylizacji|Przebić i spuścić gaz|Naładować do pełna, aby się wyrównał|Używać tylko do krótkich lotów|Spuchnięcie to gaz z rozkładu elektrolitu. Takie ogniwo może się zapalić.||
+B|Instrukcja producenta|Jak postąpić z akumulatorem bezpośrednio po locie?|Odłożyć do ostygnięcia|Od razu ładować|Rozładować do zera|Schłodzić w wodzie|Ładowanie gorącego ogniwa przyspiesza zużycie i zwiększa ryzyko pożaru.||
+B|Instrukcja producenta|Co może się stać z akumulatorem LiPo ładowanym bez nadzoru?|Może się zapalić|Może się zregenerować|Nic, ładowarka wyklucza ryzyko|Może zwiększyć pojemność|Uszkodzone lub przeładowane ogniwo wchodzi w niekontrolowany wzrost temperatury i samo się podgrzewa.||
+B|Instrukcja producenta|Gdzie najlepiej ładować akumulatory LiPo?|Na niepalnym podłożu, pod nadzorem|Na łóżku lub kanapie|W pełnym słońcu za szybą auta|Obok materiałów łatwopalnych|Jeśli ogniwo się zapali, ogień nie znajdzie paliwa, a Ty zareagujesz od razu.||
+B|Instrukcja producenta|Jak niska temperatura wpływa na akumulator?|Zmniejsza dostępną pojemność i skraca lot|Wydłuża lot|Nie ma znaczenia|Zwiększa napięcie|W zimnie rośnie opór wewnętrzny, więc napięcie pod obciążeniem szybciej spada.||
+B|Instrukcja producenta|Jak przygotować akumulator do lotu zimą?|Ogrzać go przed startem i rozgrzać w zawisie|Schłodzić, aby się dostosował|Naładować tylko do 50%|Położyć na śniegu przed startem|Ciepłe ogniwo oddaje prąd bez dużych spadków napięcia.||
+B|Instrukcja producenta|Czym grozi głębokie rozładowanie ogniwa LiPo?|Trwałym uszkodzeniem ogniwa|Wzrostem pojemności|Zmianą polaryzacji silników|Niczym, to zalecana praktyka|Zbyt niskie napięcie powoduje nieodwracalne zmiany chemiczne w ogniwie.||
+B|Instrukcja producenta|Kiedy planować powrót ze względu na baterię?|Z zapasem energii, uwzględniając wiatr w drodze powrotnej|Po komunikacie o rozładowaniu do 0%|Po wykorzystaniu 95% pojemności|Gdy obraz z kamery zaczyna zanikać|Powrót pod wiatr może zużyć znacznie więcej energii niż droga tam.||
+B|Instrukcja producenta|Do czego służy balansowanie pakietu?|Do wyrównania napięć poszczególnych ogniw|Do ustawienia środka ciężkości drona|Do wyważenia śmigieł|Do obniżenia masy akumulatora|Gdy ogniwa mają różne napięcia, jedno może zostać przeładowane, a inne nadmiernie rozładowane.||
+B|Instrukcja producenta|Jak przewozić akumulatory LiPo?|Z zabezpieczonymi stykami, w ochronnej torbie|Luzem z kluczami i monetami|W pełni naładowane na desce rozdzielczej|Podłączone do drona|Zwarcie styków metalowym przedmiotem wyzwala ogromny prąd i może wywołać pożar.||
+B|Przepisy IATA|Gdzie w samolocie pasażerskim przewozi się zapasowe akumulatory litowe?|W bagażu podręcznym|W bagażu rejestrowanym|W dowolnym bagażu|W ładowni na paletach|W kabinie załoga może szybko zareagować na dym, a w luku bagażowym nie.||
+B|Przepisy IATA|Do jakiej energii akumulator litowy zwykle nie wymaga zgody linii lotniczej?|Do 100 Wh|Do 50 Wh|Do 160 Wh|Do 300 Wh|Powyżej 100 Wh, do 160 Wh, zwykle potrzebna jest zgoda przewoźnika.||
+B|Wiedza praktyczna|Po twardym lądowaniu akumulator jest wgnieciony. Co robisz?|Nie używam go i odkładam w bezpieczne miejsce|Ładuję i sprawdzam w locie|Prostuję go ręcznie|Używam go jako pierwszego, by się zużył|Uszkodzenie mechaniczne może wywołać zwarcie wewnętrzne, także z opóźnieniem.||
+U|Instrukcja producenta|Za co odpowiada funkcja fail-safe?|Za bezpieczne zachowanie drona po utracie sygnału|Za omijanie wszystkich przeszkód|Za zwiększenie prędkości|Za jakość nagrania|Po utracie sygnału dron wykonuje ustawione działanie: wraca, zawisa albo ląduje.||
+U|Instrukcja producenta|Kiedy trzeba ponownie sprawdzić ustawienia fail-safe i wysokość RTH?|Przy każdej zmianie miejsca lotów|Tylko przy pierwszym uruchomieniu|Tylko po wymianie karty pamięci|Raz w roku|W nowym miejscu są inne przeszkody i inny punkt startu, więc stare ustawienia mogą być niebezpieczne.||
+U|Instrukcja producenta|Jak ustawić wysokość powrotu RTH?|Powyżej najwyższej przeszkody w okolicy|Zawsze na 10 m|Zawsze na maksimum techniczne drona|Poniżej linii drzew|Pamiętaj o limicie wysokości w danym miejscu.||
+U|Instrukcja producenta|Kiedy dron zapisuje poprawny punkt domowy (home point)?|Po uzyskaniu stabilnego sygnału GNSS przed startem|Po pierwszym zdjęciu|Po osiągnięciu 120 m|Po włączeniu trybu sportowego|Bez stabilnej pozycji dron zapisze zły punkt i może wrócić w niewłaściwe miejsce.||
+U|Wiedza praktyczna|Tracisz łączność, a dron nie wraca automatycznie. Co robisz najpierw?|Zmniejszam dystans i ustawiam anteny w stronę drona|Wyłączam aparaturę i odchodzę|Zdejmuję anteny|Czekam do następnego dnia|Mniejsza odległość i dobre ustawienie anten dają największą szansę na odzyskanie sygnału.||
+U|Budowa BSP|Który czujnik pomaga utrzymać stałą wysokość?|Barometr|Kompas|Żyroskop|Czujnik Halla|Barometr mierzy ciśnienie, które maleje wraz z wysokością.||
+U|Budowa BSP|Co mierzy żyroskop?|Prędkość kątową|Ciśnienie|Kierunek północy|Odległość od ziemi|Żyroskop wykrywa, jak szybko dron się obraca, co pozwala go stabilizować.||
+U|Budowa BSP|Co mierzy akcelerometr?|Przyspieszenia liniowe|Pole magnetyczne|Ciśnienie|Temperaturę ogniw|Dzięki przyspieszeniom, w tym grawitacji, dron zna swoje przechylenie.||
+U|Budowa BSP|Do czego służy magnetometr (kompas)?|Do określania kierunku, w który zwrócony jest dron|Do pomiaru wysokości|Do pomiaru prędkości wiatru|Do sterowania kamerą|Magnetometr mierzy pole magnetyczne Ziemi, więc wskazuje kierunek.||
+U|Budowa BSP|Za co odpowiada regulator ESC?|Za sterowanie prędkością obrotową silnika|Za ładowanie akumulatora|Za transmisję obrazu|Za odczyt pozycji GPS|ESC (electronic speed controller) zamienia sygnał kontrolera lotu na prąd dla silnika.||
+U|Budowa BSP|Do czego służy IMU?|Do pomiaru ruchu i orientacji drona|Do zapisu nagrań|Do chłodzenia silników|Do komunikacji z PAŻP|IMU łączy akcelerometry i żyroskopy.||
+U|Budowa BSP|Czym jest gimbal?|Stabilizatorem kamery|Rodzajem śmigła|Trybem lotu|Systemem lądowania awaryjnego|Gimbal silnikami równoważy ruchy drona, dzięki czemu obraz jest stabilny.||
+U|Instrukcja producenta|Kiedy należy skalibrować kompas?|Gdy dron o to prosi lub po dużej zmianie miejsca|Przed każdym lotem przy samochodzie|W czasie lotu w zawisie|Nigdy, robi to tylko serwis|Zbędna kalibracja w złym miejscu może pogorszyć wskazania.||
+U|Instrukcja producenta|Gdzie nie należy kalibrować kompasu?|Przy dużych metalowych konstrukcjach|Na otwartej łące|Na trawie z dala od zabudowy|Na polnej drodze|Metal i prąd zaburzają pole magnetyczne, więc kalibracja będzie błędna.||
+U|Instrukcja producenta|Jak postąpić z wyszczerbionym śmigłem?|Wymienić na nowe przed lotem|Skleić taśmą|Latać wolniej|Obciąć drugie ramię dla symetrii|Uszkodzone śmigło wywołuje drgania i może pęknąć w locie.||
+U|2019/947, UAS.OPEN.060 pkt 1 lit. d|Jak często sprawdza się stan śmigieł?|Przed każdym lotem|Raz w sezonie|Tylko po kraksie|Co 100 lotów||o61d|
+U|Instrukcja producenta|Na jakim podłożu najlepiej startować i lądować?|Na płaskim i twardym|Na sypkim piasku|W wysokiej trawie|Na dachu samochodu|Piasek i trawa mogą uszkodzić silniki lub zablokować śmigła.||
+U|2019/947, UAS.OPEN.060 pkt 2 lit. e|Gdzie pilot znajdzie ograniczenia wiatru i temperatury dla swojego drona?|W instrukcji producenta|W prawie jazdy|W polisie OC|W aplikacji kamery||o62e|
+U|Wiedza praktyczna|Dron leci przodem do Ciebie. Wychylasz drążek przechylenia w prawo. Co widzisz?|Dron przesuwa się w Twoją lewą stronę|Dron przesuwa się w Twoją prawą stronę|Dron się wznosi|Dron obraca się w miejscu|Prawa strona drona jest wtedy po Twojej lewej, więc kierunki w bok są odwrócone.||!
+U|Wiedza praktyczna|Co to jest tryb ATTI?|Lot ze stabilizacją, ale bez utrzymywania pozycji GNSS|Automatyczny powrót do domu|Lot po punktach trasy|Tryb niskiej prędkości C2|Dron będzie dryfował z wiatrem.||
+U|Wiedza praktyczna|Tracisz sygnał GPS w locie, a dron zaczyna dryfować. Co robisz?|Spokojnie steruję ręcznie i ląduję|Puszczam drążki i czekam|Natychmiast wyłączam silniki|Lecę wyżej po lepszy zasięg|Silniki działają normalnie, brakuje tylko utrzymywania pozycji. Trzeba samemu korygować dryf.||
+U|Wiedza praktyczna|Co najbardziej ogranicza zasięg łącza radiowego?|Przeszkody między aparaturą a dronem|Kolor drona|Pora roku|Liczba zdjęć na karcie|Budynki, drzewa i teren tłumią fale radiowe.||
+U|Wiedza praktyczna|Jak latanie nad wodą może wpłynąć na czujniki wizyjne?|Mogą błędnie ocenić pozycję i wysokość|Działają dokładniej|Zastępują GPS|Wyłączają zdalną identyfikację|Kamery i czujniki potrzebują nieruchomej faktury, a woda faluje i odbija światło.||
+U|Wiedza praktyczna|Kiedy zaktualizować oprogramowanie drona?|Przed wyjazdem na lot, z lotem próbnym po aktualizacji|W trakcie lotu|Przy akumulatorze poniżej 10%|Nigdy, bo to zmienia klasę drona|Aktualizacja może zmienić zachowanie drona, więc najpierw sprawdź go w bezpiecznym miejscu.||
+U|2019/947, UAS.OPEN.060 pkt 1 lit. d|Co należy zrobić po kraksie przed kolejnym lotem?|Sprawdzić drona i wykonać krótki lot próbny|Od razu dokończyć zadanie|Tylko wytrzeć obiektyw|Wyzerować licznik godzin||o61d|
+M|Meteorologia|Jaki kierunek w stopniach ma wiatr wiejący ze wschodu?|90°|0°|180°|270°|Podaje się kierunek, z którego wieje wiatr.||
+M|Meteorologia|Co oznacza wiatr 270°?|Wieje z zachodu|Wieje ze wschodu|Wieje na zachód|Wieje z północy|270° na kompasie to zachód, a podaje się kierunek, z którego wieje.||
+M|2019/947, UAS.OPEN.060 pkt 2 lit. b|Widzisz chmurę Cb (cumulonimbus). Co robisz?|Natychmiast ląduję|Kontynuuję lot pod chmurą|Wznoszę się nad nią|Czekam w zawisie na deszcz|Cb oznacza silne porywy, grad i pioruny, więc lot stwarza zagrożenie.|o62b|
+M|Meteorologia|Jakie zagrożenia towarzyszą chmurze Cb?|Silne porywy, wyładowania, grad i ulewa|Tylko lekka mżawka|Brak zagrożeń poniżej 120 m|Wyłącznie mgła|Cb to chmura burzowa. Porywy pojawiają się także wiele kilometrów przed nią.||
+M|Meteorologia|Jak zwykle zmienia się wiatr wraz z wysokością?|Wzrasta|Maleje do zera|Nie zmienia się|Zawsze zmienia kierunek na przeciwny|Przy ziemi wiatr hamuje tarcie o teren i zabudowę.||
+M|Meteorologia|Ile to 10 m/s w kilometrach na godzinę?|36 km/h|10 km/h|18 km/h|60 km/h|1 m/s = 3,6 km/h.||
+M|Meteorologia|Ile w przybliżeniu wynosi 10 węzłów?|Około 5 m/s|Około 1 m/s|Około 10 m/s|Około 20 m/s|1 węzeł to około 0,51 m/s, więc wystarczy podzielić węzły przez dwa.||
+M|Meteorologia|Co to jest METAR?|Depesza z aktualną pogodą na lotnisku|Prognoza na 7 dni|Komunikat o strefach|Raport z wypadku|METAR to obserwacja, a TAF to prognoza.||
+M|Meteorologia|Co to jest TAF?|Prognoza pogody dla lotniska|Raport o aktualnej pogodzie|Plan lotu drona|Typ akumulatora|TAF to prognoza, a METAR to obserwacja.||
+M|Meteorologia|Co w depeszy METAR oznacza 24010KT?|Wiatr z kierunku 240° o prędkości 10 węzłów|Wiatr z kierunku 10° o prędkości 240 węzłów|Widzialność 24 km|Temperaturę 24°C|Pierwsze trzy cyfry to kierunek, dwie następne to prędkość, a KT to węzły.||
+M|Meteorologia|Co w depeszy METAR oznacza skrót FG?|Mgłę|Porywy wiatru|Mżawkę|Burzę|FG pochodzi od fog. Porywy to G, mżawka to DZ, a burza to TS.||
+M|Meteorologia|Co w depeszy METAR oznacza skrót TS?|Burzę|Śnieg|Temperaturę powierzchni|Słaby wiatr|TS pochodzi od thunderstorm. Śnieg oznacza SN.||
+M|Meteorologia|Co sygnalizuje mała różnica między temperaturą a punktem rosy?|Możliwość mgły|Silny wiatr|Burzę magnetyczną|Bardzo suche powietrze|Gdy temperatura spada do punktu rosy, para wodna się skrapla.||!
+M|Meteorologia|Kiedy ryzyko oblodzenia śmigieł jest największe?|Przy wilgoci i temperaturze w okolicach zera lub niższej|W suchym powietrzu przy 20°C|W upale przy bezchmurnym niebie|Tylko powyżej 3000 m|Do oblodzenia potrzebne są jednocześnie wilgoć i niska temperatura.||
+M|Meteorologia|Jak oblodzenie śmigieł wpływa na drona?|Zmniejsza ciąg i zwiększa zużycie energii|Zwiększa ciąg|Poprawia chłodzenie silników|Nie ma wpływu|Lód zmienia kształt profilu śmigła i dodaje masy.||
+M|Meteorologia|Jak wysoka temperatura powietrza wpływa na osiągi drona?|Rzadsze powietrze zmniejsza ciąg śmigieł|Gęstsze powietrze zwiększa ciąg|Nie ma wpływu|Wydłuża zasięg łącza radiowego|Ciepłe powietrze ma mniejszą gęstość, więc śmigła muszą kręcić się szybciej.||
+M|Meteorologia|Co mówi indeks Kp?|O aktywności geomagnetycznej Ziemi|O jakości powietrza|O sile opadów|O wilgotności|Skala Kp ma zakres od 0 do 9. Od 5 mówi się o burzy geomagnetycznej.||
+M|Meteorologia|Czym grozi lot przy wysokim indeksie Kp?|Zakłóceniami GNSS i kompasu|Przegrzaniem śmigieł|Większym zasięgiem łącza|Niczym istotnym dla drona|Zaburzenia w jonosferze pogarszają odbiór satelitów, a zmiany pola magnetycznego wpływają na kompas.||
+M|Meteorologia|Gdzie najczęściej występują silne turbulencje w mieście?|Za budynkami po stronie zawietrznej|Na środku otwartego placu bez wiatru|Wyłącznie nad rzeką|Tylko powyżej 120 m|Za przeszkodą powietrze się odrywa i zawirowuje.||
+M|2019/947, UAS.OPEN.060 pkt 2 lit. e|Wieje 6 m/s, w porywach 13 m/s. Dron ma limit 10 m/s. Co robisz?|Nie startuję, bo porywy przekraczają limit|Startuję, bo średni wiatr mieści się w limicie|Startuję, ale tylko z wiatrem|Startuję z włączonym trybem sportowym|Limit wiatru z instrukcji dotyczy także porywów.|o62e|
+M|Meteorologia|Dron leci daleko z wiatrem w plecy. O czym trzeba pamiętać?|Powrót pod wiatr zużyje więcej energii|Powrót zużyje mniej energii|Powrót zajmie tyle samo czasu|Akumulator sam się doładuje|Pod wiatr dron leci wolniej względem ziemi, więc powrót trwa dłużej.||
+M|Meteorologia|Jak duża wilgotność i opady mogą wpłynąć na drona?|Osłabić łącze radiowe i zawilgocić elektronikę|Zwiększyć zasięg łącza|Wydłużyć czas lotu|Poprawić chłodzenie bez skutków ubocznych|Woda tłumi fale radiowe, a wilgoć w środku grozi zwarciem.||
+M|Meteorologia|Która godzina czasu letniego w Polsce odpowiada 12:00 UTC?|14:00|10:00|12:00|13:00|Zimą jest to 13:00.||
+C|2019/947, UAS.OPEN.060 pkt 2 lit. a|Kiedy pilot nie może latać?|Gdy jest zmęczony, chory, po alkoholu lub po niektórych lekach|Tylko gdy nie ma obserwatora|Tylko gdy ma ponad 60 lat|Tylko gdy lata dłużej niż 10 minut||o62a|
+C|2019/947, UAS.OPEN.060 pkt 2 lit. a|Pilot wypił piwo. Czy może wykonać lot?|Nie|Tak, w podkategorii A3|Tak, dronem poniżej 250 g|Tak, poniżej 50 m||o62a|
+C|Człowiek: możliwości i ograniczenia|Ile mniej więcej trwa pełna adaptacja wzroku do ciemności?|Około 30 minut|Około 30 sekund|Około 3 minut|Około 5 godzin|Krótkie spojrzenie w jasny ekran niweczy przystosowanie wzroku.||
+C|Człowiek: możliwości i ograniczenia|Czym jest świadomość sytuacyjna?|Rozumieniem tego, co dzieje się wokół lotu i co może nastąpić|Znajomością ceny drona|Umiejętnością montażu filmu|Pamięciową znajomością ustaw|Obejmuje dostrzeganie, rozumienie i przewidywanie zdarzeń.||
+C|2019/947, UAS.OPEN.060 pkt 2 lit. b|Klient naciska na lot mimo złej pogody. Co robi pilot?|Odmawia lotu, bo odpowiada za bezpieczeństwo|Leci, bo klient płaci|Leci, ale krócej|Oddaje aparaturę klientowi|Obowiązek przerwania niebezpiecznego lotu spoczywa na pilocie, a nie na kliencie.|o62b|
+C|2019/947, UAS.OPEN.060 pkt 2 lit. b|Dlaczego nie należy stale patrzeć w ekran podczas lotu VLOS?|Traci się kontakt wzrokowy z dronem i otoczeniem|Ekran szybciej się zużywa|Dron traci sygnał GPS|Spada jakość nagrania||o62v|
+C|Człowiek: możliwości i ograniczenia|Co utrudnia ocenę odległości drona w nocy?|Brak punktów odniesienia|Zbyt duża liczba kolorów|Niższe ciśnienie|Większa gęstość powietrza|W ciemności widać głównie światła drona, bez tła do porównania.||
+C|Człowiek: możliwości i ograniczenia|Po co używać listy kontrolnej (checklisty)?|Aby nie pominąć ważnych czynności|Aby skrócić ważność uprawnień|Aby zastąpić instrukcję producenta|Aby uniknąć rejestracji|Lista zmniejsza ryzyko, że pośpiech lub rutyna spowodują pominięcie kroku.||
+C|2019/947, UAS.OPEN.060 pkt 2 lit. a|Pilot przyjął lek z ostrzeżeniem o senności. Co powinien zrobić?|Zrezygnować z lotu|Wypić kawę i lecieć|Lecieć z większą prędkością|Lecieć tylko automatycznie||o62a|
+K|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 2|Co oznacza skrót BSPP w zarządzeniu nr 63?|Drona będącego w użytkowaniu Policji|Pilota z uprawnieniami do BVLOS|Bazę szkoleniową pilotów Policji|Drona przejętego podczas interwencji||kA7|
+K|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 3 (zm. nr 9 z 2026 r.)|Kto jest pilotem BSPP według zarządzenia nr 63 po zmianie z 2026 r.?|Policjant lub pracownik Policji wpisany do ewidencji pilotów BSPP|Każdy policjant z kompetencjami A1/A3|Wyłącznie policjant Lotnictwa Policji z licencją lotniczą|Dowolna osoba wskazana przez dyżurnego||kA1|!
+K|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 7 (zm. nr 75 z 2022 r.)|Jakie uprawnienia musi mieć obserwator BSPP?|Uprawnienia pilota BSP|Żadne, wystarczy instruktaż|Tylko kompetencje A1/A3 i zgodę dyżurnego|Licencję kontrolera ruchu|To różnica wobec kategorii otwartej, w której obserwator nie musi mieć uprawnień pilota.|kA4|!
+K|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 10 (zm. nr 9 z 2026 r.)|Czym jest lot szkoleniowy w rozumieniu zarządzenia nr 63 po zmianie z 2026 r.?|Lotem podczas doskonalenia zawodowego pilotów lub kandydatów na pilotów|Lotem w ramach samodoskonalenia pilota|Lotem sprawdzającym sprawność techniczną drona|Lotem na egzaminie w ULC||kA2|!
+K|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 11|Pilot BSPP sam ćwiczy manewry, aby utrzymać umiejętności. Jaki to rodzaj lotu?|Treningowy|Szkoleniowy|Techniczny|Operacyjny||kA6|
+K|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 14 (zm. nr 75 z 2022 r.)|Po wymianie silnika pilot sprawdza w powietrzu sprawność drona. Jaki to lot?|Techniczny (próbny-kontrolny)|Treningowy|Szkoleniowy|Interwencyjny||kA3|
+K|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 6 (zm. nr 75 z 2022 r.)|Kim jest instruktor w rozumieniu zarządzenia nr 63?|Pilotem BSPP z uprawnieniami instruktorskimi|Każdym pilotem ze stażem 5 lat|Przedstawicielem producenta drona|Naczelnikiem wydziału sztabu||kA5|
+K|Zarządzenie nr 63 KGP, § 3 ust. 1 (zm. nr 9 z 2026 r.)|W jakich operacjach wykorzystuje się BSPP po zmianie z 2026 r.?|VLOS oraz BVLOS w przestrzeni kontrolowanej|Wyłącznie VLOS|BVLOS w dowolnej przestrzeni bez ograniczeń|Wyłącznie BVLOS poza strefami lotnisk||kB1|!
+K|Zarządzenie nr 63 KGP, § 3 ust. 2|Czego nie może robić pracownik Policji (cywil) jako pilot BSPP?|Wykonywać ustawowych zadań Policji|Wykonywać lotów treningowych|Być wpisany do ewidencji pilotów|Pełnić funkcji obserwatora||kB2|!
+K|Zarządzenie nr 63 KGP, § 3 ust. 3|Na jakiej podstawie BSPP może wspierać inne podmioty?|Odrębnych umów i zawartych porozumień|Ustnej prośby podmiotu do pilota|Zgody Prezesa ULC|Opłaty wniesionej w komisariacie||kB3|
+K|Zarządzenie nr 63 KGP, § 4 ust. 1|Kto podejmuje decyzję o wykorzystaniu BSPP do zadań jednostki?|Kierownik jednostki, osoba upoważniona albo dyżurny|Wyłącznie Komendant Główny Policji|Krajowy koordynator|Samodzielnie obserwator BSPP||kC1|
+K|Zarządzenie nr 63 KGP, § 4 ust. 2 (zm. nr 75 z 2022 r.)|Kiedy komendant wojewódzki składa do KGP wniosek o wsparcie przy użyciu BSPP?|Gdy zadanie wykracza poza możliwości techniczne jednostki|Przed każdym lotem w województwie|Gdy lot ma odbyć się w nocy|Gdy lot trwa ponad 30 minut||kC2|!
+K|Zarządzenie nr 63 KGP, § 4 ust. 6 (zm. nr 75 z 2022 r.)|Czyja zgoda wystarczy do lotu treningowego BSPP?|Bezpośredniego przełożonego|Obserwatora BSPP|Prezesa ULC|Prokuratora|Zgodę może też wydać kierownik jednostki lub osoba przez niego upoważniona.|kC6|!
+K|Zarządzenie nr 63 KGP, § 5|Komu zgłasza się wykorzystanie BSPP?|Właściwemu wojewódzkiemu koordynatorowi|Prezesowi PAŻP na piśmie|Krajowej Informacji Skarbowej|Producentowi drona||kD1|
+K|Zarządzenie nr 63 KGP, § 6 ust. 1|W jakim dokumencie pilot BSPP opisuje czynności wykonane z użyciem drona?|W książce BSPP|W notatniku służbowym obserwatora|W karcie drogowej|W książce wyjść||kE1|
+K|Zarządzenie nr 63 KGP, § 6 ust. 3|Gdzie, poza książką BSPP, dokumentuje się użycie policyjnego drona?|W Systemie Wspomagania Dowodzenia Policji|W Centralnej Ewidencji Pojazdów|W aplikacji producenta drona|W Krajowym Rejestrze Karnym||kE3|!
+K|Zarządzenie nr 63 KGP, § 7 ust. 1 (zm. nr 75 z 2022 r.)|Kto realizuje czynności związane z wykorzystaniem BSPP?|Pilot BSPP i obserwator BSPP|Wyłącznie pilot BSPP|Pilot BSPP i prokurator|Dyżurny i dowódca patrolu||kF1|
+K|Zarządzenie nr 63 KGP, § 7 ust. 3 (zm. nr 75 z 2022 r.)|Kto decyduje o podziale zadań w zespole obsługującym BSPP?|Pilot BSPP|Obserwator BSPP|Dyżurny jednostki|Wojewódzki koordynator||kF3|
+K|Zarządzenie nr 63 KGP, § 8|Co pilot BSPP sprawdza przed lotem zgodnie z § 8 zarządzenia?|Pogodę, teren, ograniczenia drona i dostępność przestrzeni|Wyłącznie poziom naładowania akumulatora|Liczbę interwencji w rejonie i obsadę patroli|Tylko pogodę i zgodę właściciela terenu||kG1|
+K|Zarządzenie nr 63 KGP, § 10|Dyżurny polecił wykorzystać drona, ale wiatr przekracza limity. Kto ostatecznie decyduje, czy lot się odbędzie?|Pilot BSPP|Dyżurny|Komendant powiatowy|Krajowy koordynator|Kierownik lub dyżurny decyduje o użyciu drona, ale o możliwości lotu rozstrzyga pilot po analizie warunków.|kI1|!
+K|Zarządzenie nr 63 KGP, § 9 ust. 1 pkt 7|Kogo pilot BSPP powiadamia o locie na danym terenie?|Miejscową komendę powiatową (miejską, rejonową)|Wszystkie komendy w województwie|Sołtysa lub wójta|Straż pożarną||kH7|
+K|Zarządzenie nr 63 KGP, § 9 ust. 2|Kiedy pilot BSPP nie musi powiadamiać miejscowej komendy o locie?|Przy czynnościach operacyjno-rozpoznawczych|Przy każdym locie nocnym|Przy locie dronem poniżej 900 g|Przy locie krótszym niż 15 minut||kH2|!
+K|Zarządzenie nr 63 KGP, § 9 ust. 1 pkt 3|Jakie materiały eksploatacyjne stosuje się w BSPP?|Zgodne z zaleceniami producenta|Najtańsze dostępne na rynku|Dowolne o podobnych wymiarach|Wybrane przez obserwatora||kH3|
+K|Zarządzenie nr 63 KGP, § 11 ust. 2 pkt 1|Policyjny dron uległ wypadkowi. Kogo pilot powiadamia niezwłocznie jako pierwszego z listy w zarządzeniu?|Dyżurnego komendy wojewódzkiej właściwej dla miejsca zdarzenia|Producenta drona|Krajowego koordynatora|Prezesa PAŻP||kJ1|!
+K|Zarządzenie nr 63 KGP, § 11 ust. 2 pkt 2|Co pilot przesyła wojewódzkiemu koordynatorowi po wypadku BSPP?|Wypełniony formularz zgłoszenia wypadku/incydentu|Wyłącznie nagranie z kamery|Protokół przesłuchania świadka|Fakturę za naprawę||kJ2|
+K|Zarządzenie nr 63 KGP, § 17 ust. 4 pkt 6|Kto powiadamia krajowego koordynatora o zdarzeniach z udziałem BSPP?|Wojewódzki koordynator|Komendant powiatowy|Obserwator BSPP|Rzecznik prasowy||kM4|!
+K|Zarządzenie nr 63 KGP, § 12 ust. 1 (zm. nr 9 z 2026 r.)|Co jest jedną z dróg do uzyskania statusu pilota BSPP po zmianie z 2026 r.?|Kurs specjalistyczny z zakresu BSP w ramach doskonalenia zawodowego|Samo zdanie egzaminu online A1/A3|Dwuletnia praktyka obserwatora|Szkolenie u producenta drona|Drugą drogą są kwalifikacje do kategorii szczególnej z art. 156p ust. 1 pkt 3 Prawa lotniczego.|kK1|!
+K|Zarządzenie nr 63 KGP, § 12 ust. 2 (zm. nr 9 z 2026 r.)|Kto weryfikuje wiedzę i umiejętności przed wpisem do ewidencji pilotów BSPP, gdy kandydat ma uprawnienia cywilne?|Instruktor w porozumieniu z krajowym koordynatorem|Prezes ULC|Komendant powiatowy|Dyżurny komendy wojewódzkiej||kK2|!
+K|Zarządzenie nr 63 KGP, § 12 ust. 2 pkt 2 (zm. nr 9 z 2026 r.)|Jak często weryfikuje się wiedzę i umiejętności pilota BSPP wpisanego do ewidencji?|Raz w roku kalendarzowym|Co 5 lat|Co miesiąc|Tylko po wypadku|Ten obowiązek zaczyna działać 1 stycznia 2027 r.|kK3|
+K|Zarządzenie nr 63 KGP, § 12 ust. 3 (zm. nr 9 z 2026 r.)|Co grozi pilotowi BSPP bez pozytywnej oceny z corocznej weryfikacji?|Wykreślenie z ewidencji pilotów BSPP|Obniżenie stopnia|Kara pieniężna 4000 zł|Zakaz lotów tylko w nocy|Przepis zaczyna działać 1 stycznia 2027 r. Ponowny wpis jest możliwy po pozytywnej weryfikacji.|kK4|
+K|Zarządzenie nr 9 KGP z 2026 r., § 2|Od kiedy obowiązuje coroczna weryfikacja pilotów BSPP?|Od 1 stycznia 2027 r.|Od 30 kwietnia 2026 r.|Od 7 października 2019 r.|Od 1 stycznia 2028 r.||kK5|!
+K|Zarządzenie nr 63 KGP, § 16 ust. 1|Kto wyznacza krajowego koordynatora do spraw BSP w Policji?|Komendant Główny Policji|Minister Infrastruktury|Prezes ULC|Dyrektor Lotnictwa Policji||kM1|
+K|Zarządzenie nr 63 KGP, § 17 ust. 1|Kto wyznacza wojewódzkiego koordynatora do spraw BSP?|Komendant wojewódzki Policji|Wojewoda|Krajowy koordynator|Prezes PAŻP||kM2|
+K|Zarządzenie nr 63 KGP, § 16 ust. 3 pkt 8|Które zadanie należy do krajowego koordynatora?|Analizowanie informacji o zdarzeniach z udziałem BSPP|Wydawanie certyfikatów STS|Wyznaczanie stref geograficznych|Homologacja dronów||kM3|
+K|Zarządzenie nr 44 KGP z 2026 r., § 2 ust. 1|Czy policyjne drony wpisuje się do rejestru statków powietrznych Policji?|Tak, te używane do zadań służbowych|Nie, rejestr obejmuje tylko śmigłowce|Tak, ale tylko powyżej 25 kg|Tylko drony do lotów BVLOS||kR1|
+K|Zarządzenie nr 44 KGP z 2026 r., § 2 ust. 3|Jaką klauzulę ma co najmniej księga rejestru z danymi policyjnych dronów?|Zastrzeżone|Poufne|Ściśle tajne|Jest jawna||kR3|!
+K|Zarządzenie nr 44 KGP z 2026 r., § 4 ust. 5|Co otrzymuje policyjny dron po wpisie do rejestru według zarządzenia nr 44?|Kolejną liczbę porządkową w rejestrze|Znak rejestracyjny z prefiksem SN|Znak SP i trzy litery|Numer z Centralnej Ewidencji Pojazdów|Znaki z prefiksem SN dostają statki powietrzne Lotnictwa Policji, np. śmigłowce.|kR5|!
+K|Zarządzenie nr 44 KGP z 2026 r., § 5 ust. 2|W jakim terminie składa się wniosek o zmianę danych drona w rejestrze Policji?|30 dni|7 dni|14 dni|90 dni||kR6|!
+K|Zarządzenie nr 44 KGP z 2026 r., § 3 ust. 2|W jakiej formie prowadzi się rejestr statków powietrznych Policji?|Papierowej z kopią elektroniczną|Wyłącznie elektronicznej|Wyłącznie papierowej bez kopii|W systemie drony.gov.pl||kR7|!
+K|Dz.U. 2026 poz. 864, art. 3 (Prawo lotnicze)|Kto jest organem nadzoru nad lotnictwem służb porządku publicznego w Policji?|Komendant Główny Policji|Prezes ULC|Prezes PAŻP|Minister Obrony Narodowej||w6|!
+K|Ustawa o Policji, art. 22c ust. 4 (Dz.U. 2026 poz. 864)|Według jakich przepisów oznakowuje się drona używanego przez Policję?|Rozporządzenia 2019/947|Zasad dla śmigłowców Policji|Kodeksu drogowego|Uznania komendanta jednostki|Napis „POLICJA” i znak rejestracyjny ustawa przewiduje dla statków powietrznych Lotnictwa Policji.|w4|!
+K|Dz.U. 2026 poz. 864, art. 3 (Prawo lotnicze, art. 44)|Których dronów nie wpisuje się do rejestru statków powietrznych służb?|Pozyskanych do niszczenia celów przez samozniszczenie|Poniżej 250 g|Wyposażonych w termowizję|Używanych wyłącznie w dzień||w7|!
+K|Ustawa o Policji, art. 15 ust. 1 pkt 5a|Co ustawa o Policji pozwala rejestrować w miejscach publicznych środkami technicznymi, np. kamerą drona?|Obraz zdarzeń, a przy określonych czynnościach także dźwięk|Wyłącznie zdjęcia bez dźwięku|Nic bez zgody sądu|Tylko pojazdy, bez osób||w5|!
+K|Prawo lotnicze, art. 156a ust. 3|Kto może zwolnić Policję z obowiązku zgłaszania lotu w systemie PAŻP?|PAŻP|Prezes ULC|Komendant powiatowy|Nikt, zwolnienie nie istnieje||va|!
+K|Prawo lotnicze, art. 156g ust. 3|Jakie przepisy ustawa każe stosować do lotów VLOS Policji w zadaniach ustawowych?|Wyłącznie rozporządzenie o warunkach operacji służb|Wyłącznie warunki kategorii otwartej|Regulamin producenta drona|Scenariusz STS-02|Ust. 9 pkt 4 upoważnia do ich wydania ministra właściwego do spraw transportu.|v3|!
+K|Prawo lotnicze, art. 156zd ust. 1|Czy policjant może sprawdzić, czy lot cywilnego drona jest zgodny z prawem?|Tak, na podstawie Prawa lotniczego|Nie, może to zrobić tylko ULC|Tylko za zgodą prokuratora|Tylko w strefie CTR|Przepis wymienia Policję wśród uprawnionych służb.|vd|
+K|Prawo lotnicze, art. 156zd ust. 2|Policjant sprawdzający lot poleca Ci wylądować. Co robisz?|Wykonuję polecenie|Najpierw kończę zadanie|Żądam pisemnej decyzji i lecę dalej|Odlatuję poza zasięg wzroku||vd2|
+K|Prawo lotnicze, art. 156ze ust. 1 pkt 1 lit. c|Dron zakłóca przebieg meczu. Co mogą zrobić uprawnione służby?|Zniszczyć go, unieruchomić lub przejąć nad nim kontrolę|Jedynie pouczyć pilota po meczu|Czekać na rozładowanie akumulatora|Wyłącznie zawiadomić ULC||vec|!
+K|Prawo lotnicze, art. 156ze ust. 1|Kiedy dron może zostać zniszczony lub przejęty przez uprawnione służby?|Gdy zagraża lub może zagrozić życiu lub zdrowiu|Gdy nie ma napisu z imieniem pilota|Gdy leci szybciej niż 10 m/s|Gdy pilot nie ma kamizelki||ve|
+K|Prawo lotnicze, art. 156ze ust. 4|Służby legalnie strąciły niebezpiecznego drona, a ten, spadając, uszkodził auto. Kto odpowiada za szkodę?|Pilot lub operator drona|Policjant, który użył środka|Właściciel auta|PAŻP||ve4|!
+N|2019/947, art. 2 pkt 34|Kiedy według rozporządzenia 2019/947 trwa noc?|Od końca zmierzchu cywilnego do początku świtu cywilnego|Od zachodu do wschodu słońca|Od 22:00 do 6:00|Od zmierzchu astronomicznego do północy||n34|!
+N|SERA (923/2012), art. 2 („noc”)|Kiedy kończy się cywilny zmierzch?|Gdy środek Słońca jest 6° poniżej horyzontu|Gdy Słońce dotknie horyzontu|Gdy środek Słońca jest 12° poniżej horyzontu|Gdy środek Słońca jest 18° poniżej horyzontu|12° i 18° to zmierzch żeglarski i astronomiczny.|nSn|!
+N|2019/947, UAS.OPEN.060 pkt 2 lit. g|Słońce właśnie zaszło, ale trwa jeszcze zmierzch cywilny. Czy zielone migające światło jest już obowiązkowe w kategorii otwartej?|Nie, obowiązek zaczyna się z końcem zmierzchu cywilnego|Tak, od chwili zachodu słońca|Tak, od godziny przed zachodem|Nie, światło nigdy nie jest obowiązkowe|Obowiązek dotyczy nocy, a noc zaczyna się po zmierzchu cywilnym. Włączenie światła wcześniej jest dozwolone i rozsądne.|o62g|!
+N|2019/947, UAS.SPEC.050 pkt 1 lit. l|Jakie światło musi mieć dron w nocy w kategorii szczególnej?|Co najmniej jedno migające zielone|Dwa stałe czerwone|Jedno stałe białe|Światła pozycyjne jak samolot||n5l|
+N|2019/947, UAS.SPEC.050 pkt 1 lit. l|Policyjny dron leci w nocy według zasad kategorii szczególnej. Jakie światło musi mieć co najmniej?|Jedno migające zielone|Migające niebieskie|Stałe czerwone i niebieskie|Migające białe i czerwone|Niebieskie światła to sygnały pojazdów uprzywilejowanych, a nie wymóg dla drona.|n5l|
+N|2019/947, UAS.OPEN.060 pkt 2 lit. g|Dron ma fabrycznie czerwone i białe diody. Czy to wystarczy do lotu nocnego w kategorii otwartej?|Nie, potrzebne jest migające zielone światło|Tak, jeśli diody migają|Tak, jeśli widać je ze 100 m|Tak, ale tylko w A3||o62g|
+N|2019/947, UAS.OPEN.060 pkt 2 lit. g|Czy stałe (niemigające) zielone światło spełnia wymóg lotu nocnego?|Nie, światło musi migać|Tak, liczy się tylko kolor|Tak, poniżej 50 m|Tak, dla dronów poniżej 900 g||o62g|!
+N|2019/947, art. 4 ust. 1 lit. d|Czy w nocy w kategorii otwartej wolno latać poza zasięgiem wzroku?|Nie, warunek VLOS obowiązuje także w nocy|Tak, jeśli dron ma światło|Tak, do 500 m|Tak, jeśli działa podgląd z kamery||a4d|
+N|SERA (923/2012), SERA.3215 lit. a pkt 1|Do czego służą światła antykolizyjne załogowego statku powietrznego?|Do zwracania uwagi na statek powietrzny|Do oświetlania pasa przy lądowaniu|Do sygnalizowania awarii silnika|Do wskazywania wysokości lotu||nS1|
+N|SERA (923/2012), SERA.3215 lit. a pkt 2|Do czego służą światła pozycyjne statku powietrznego?|Do wskazywania obserwatorowi względnego toru lotu|Do oświetlania kabiny|Do wzywania pomocy|Do oślepiania ptaków||nS2|!
+N|Wiedza praktyczna|Jaki kolor ma światło pozycyjne na lewym skrzydle samolotu?|Czerwony|Zielony|Biały|Niebieski|Lewa strona to czerwone, prawa to zielone, a z tyłu jest białe.||
+N|Wiedza praktyczna|Jaki kolor ma światło pozycyjne na prawym skrzydle samolotu?|Zielony|Czerwony|Biały|Żółty|Lewa strona to czerwone, prawa to zielone, a z tyłu jest białe.||
+N|Wiedza praktyczna|W nocy widzisz jednocześnie czerwone (po prawej) i zielone (po lewej) światło samolotu. Co to oznacza?|Samolot leci w Twoją stronę|Samolot oddala się|Samolot leci w prawo|Samolot stoi na ziemi|Patrzysz na niego z przodu, więc jego lewe, czerwone skrzydło jest po Twojej prawej. Natychmiast ląduj.||!
+N|Wiedza praktyczna|W nocy widzisz tylko zielone światło pozycyjne śmigłowca. W którą stronę leci względem Ciebie?|W Twoją prawą stronę|W Twoją lewą stronę|Prosto na Ciebie|Prosto od Ciebie|Zielone jest na prawej burcie. Skoro ją widzisz, przód śmigłowca jest po Twojej prawej.||!
+N|SERA (923/2012), SERA.3215 lit. c|Czy statek powietrzny wyposażony w światła antykolizyjne ma je włączone także w dzień?|Tak, również w dzień|Nie, tylko w nocy|Tylko podczas deszczu|Tylko poza strefą CTR||nS3|!
+N|Wiedza praktyczna|Co pilot drona powinien zrobić przed nocnym lotem w nieznanym miejscu?|Obejrzeć teren i przeszkody za dnia|Wyłączyć czujniki drona|Zwiększyć jasność ekranu do maksimum|Zdjąć światło, by nie oślepiało|Linie energetyczne i gałęzie są w nocy praktycznie niewidoczne.||
+N|Wiedza praktyczna|Dlaczego przed lotem nocnym warto przyciemnić ekran aparatury?|Aby nie tracić adaptacji wzroku do ciemności|Aby zwiększyć zasięg łącza|Aby dron był lepiej widoczny|Aby spełnić wymóg zdalnej identyfikacji|Pełna adaptacja do ciemności trwa około 30 minut, a jasny ekran szybko ją niweczy.||
+N|Wiedza praktyczna|Jak noc wpływa na czujniki wizyjne wykrywające przeszkody?|Mogą nie działać z powodu braku światła|Działają dokładniej|Zastępują światło ostrzegawcze|Włączają się tylko w nocy|Czujniki oparte na kamerach potrzebują światła. Sprawdź w instrukcji, przy jakiej jasności działają.||
+P|Prawo lotnicze, art. 209un ust. 1|Jaka kara grozi za lot niezgodny z warunkami strefy geograficznej?|10 000 zł za każde naruszenie|500 zł jednorazowo|1000 zł za każde naruszenie|100 000 zł jednorazowo||f1|!
+P|Prawo lotnicze, art. 209un ust. 2|Jaka kara grozi operatorowi za brak wymaganej rejestracji?|10 000 zł|500 zł|2000 zł|50 000 zł||f2|!
+P|Prawo lotnicze, art. 209un ust. 3|Jaka kara grozi za niezgłoszenie w terminie zmiany danych operatora?|500 zł|100 zł|4000 zł|10 000 zł||f3|!
+P|Prawo lotnicze, art. 209un ust. 4|Jaka kara grozi operatorowi za naruszenie warunków kategorii otwartej, np. lot powyżej 120 m?|4000 zł za każde naruszenie|500 zł jednorazowo|1000 zł jednorazowo|20 000 zł za każde naruszenie||f4|!
+P|Prawo lotnicze, art. 209o ust. 3|Jaka kara grozi za brak obowiązkowego OC operatora drona?|4000 zł|500 zł|1500 zł|15 000 zł||fo|!
+P|Prawo lotnicze, art. 209un ust. 10|Jaka kara grozi pilotowi za naruszenie warunków scenariusza standardowego STS?|3000 zł|500 zł|12 000 zł|30 000 zł||f10|!
+P|Prawo lotnicze, art. 209un ust. 9|Jaka kara grozi operatorowi za naruszenie warunków certyfikatu LUC?|12 000 zł|3000 zł|4000 zł|500 zł||f9|!
+P|Dz.U. 2025 poz. 1485, § 3|Kiedy najpóźniej musi powstać ubezpieczenie OC operatora?|Dzień przed rozpoczęciem operacji|W dniu lądowania|7 dni po pierwszym locie|Miesiąc przed rejestracją||u3|!
+P|Dz.U. 2025 poz. 1485, § 2 ust. 3 pkt 4|Pilot złamał zakaz lotu w strefie i uszkodził cudzy dach. Co z obowiązkowym OC?|Może nie objąć szkody z powodu naruszenia przepisów|Zawsze pokryje całą szkodę|Pokryje tylko naprawę drona|Pokryje szkodę i karę administracyjną|To jedno z wyłączeń w rozporządzeniu. O wypłacie w konkretnej sprawie decyduje ubezpieczyciel lub sąd.|u24|!
+P|Prawo lotnicze, art. 156zb ust. 2|Co musi mieć osoba niepełnoletnia, aby zdawać egzamin online A1/A3?|Zgodę rodzica albo opiekuna prawnego|Zgodę szkoły|Zaświadczenie lekarskie|Zgodę Prezesa ULC||vb2|
+P|Prawo lotnicze, art. 156p ust. 1 pkt 3|Jakie dokumenty potwierdzają kwalifikacje pilota w kategorii szczególnej według Prawa lotniczego?|Certyfikat wiedzy teoretycznej i potwierdzenie szkolenia praktycznego|Sam certyfikat A2|Samo potwierdzenie egzaminu A1/A3|Polisa OC i numer operatora||vp3|!
+P|2019/947, art. 9 ust. 3|O ile lat państwo UE może obniżyć minimalny wiek pilota w kategorii otwartej?|Maksymalnie o 4 lata|Maksymalnie o 2 lata|Maksymalnie o 6 lat|Dowolnie||h93|!
+P|2019/947, art. 9 ust. 4|15-letni pilot z Polski chce latać dronem C1 w Czechach. Co mówi rozporządzenie?|Polskie obniżenie wieku działa tylko w Polsce|Może latać w całej UE|Może latać w krajach strefy Schengen|Wystarczy zgoda rodzica po czesku|Za granicą liczy się wiek przyjęty w danym państwie.|h94|!
+O|2019/947, art. 2 pkt 16|Kupujesz gotowy zestaw do samodzielnego złożenia. Czy to dron „skonstruowany do użytku prywatnego”?|Nie, gotowe zestawy montażowe są wyłączone|Tak, bo składasz go sam|Tak, jeśli waży poniżej 900 g|Tak, jeśli zmienisz oprogramowanie||h16|!
+O|2019/947, UAS.OPEN.010 pkt 4|Szybowiec bezzałogowy poniżej 10 kg leci nad stromą doliną. Jaki limit wysokości go obowiązuje?|120 m powyżej pilota|120 m od dna doliny|150 m powyżej pilota|Nie ma żadnego limitu||h14|!
+O|2019/947, UAS.OPEN.070 pkt 3|Kompetencje A1/A3 wygasły tydzień temu. Czy wystarczy szkolenie przypominające?|Nie, trzeba ponownie wykazać kompetencje|Tak, do miesiąca po wygaśnięciu|Tak, bez limitu czasu|Nic nie trzeba robić przez rok|Szkolenie przypominające działa tylko w okresie ważności. Punkt 2 lit. a oznacza ponowny egzamin.|h73|!
+O|2019/947, art. 14 ust. 5 lit. a|Masz drona-zabawkę 200 g z kamerą, zgodną z dyrektywą 2009/48/WE. Czy musisz się rejestrować jako operator?|Nie, zabawki są wyjątkiem|Tak, bo ma kamerę|Tak, bo waży ponad 100 g|Tak, jeśli lata w parku||a14c|!
+O|2019/947, UAS.OPEN.010 pkt 3|Komin ma 130 m, a jego zarządca wnioskuje o inspekcję. Jak wysoko możesz wlecieć w jego pobliżu w kategorii otwartej?|Do 145 m|Do 120 m|Do 135 m|Do 180 m|130 m + 15 m = 145 m, w odległości poziomej do 50 m od komina.|o13|!
+O|2019/947, UAS.OPEN.010 pkt 3|Maszt ma 100 m wysokości. Czy na wniosek zarządcy wolno wznieść się na 115 m plus dodatkowe 15 m?|Nie, wyjątek dotyczy przeszkód wyższych niż 105 m|Tak, do 130 m|Tak, do 115 m licząc od szczytu|Tak, bez ograniczeń|Przy maszcie 100 m obowiązuje zwykły limit 120 m od powierzchni ziemi.|o13|!
+O|2019/947, art. 4 ust. 1 lit. e|Startujesz ze szczytu wzgórza 80 m nad doliną i lecisz nad dolinę bez zmiany wysokości. Dron był 60 m nad miejscem startu. Co się stało?|Przekroczyłeś limit, bo dron jest 140 m nad terenem|Wszystko w porządku, bo jest 60 m nad startem|Wszystko w porządku, limit liczy się od pilota|Przekroczyłeś limit, ale tylko w nocy|80 m + 60 m = 140 m nad dnem doliny, jeśli dolina opada stromo i to dno jest najbliższym punktem ziemi.|a4e|!
+O|2019/945, część 1 pkt 3|Względem czego klasa C0 ma techniczne ograniczenie wysokości do 120 m?|Względem punktu startu|Względem poziomu morza|Względem najbliższego budynku|Względem pozycji pilota po starcie||hc0h|!
+2|2019/947, UAS.OPEN.030 pkt 1|Lecisz dronem C2 na 45 m bez trybu niskiej prędkości. Jaką odległość od osób zachowasz, stosując i przepis, i zasadę 1:1?|45 m|30 m|5 m|15 m|Przepis daje minimum 30 m, a zasada 1:1 podnosi je do wysokości lotu, czyli 45 m.|o31|!
+2|2019/947, UAS.OPEN.030 pkt 1|Tryb niskiej prędkości jest włączony, ale wieje silny, porywisty wiatr. Czy możesz podejść na 5 m do osoby postronnej?|Nie, najpierw decyduje ocena pogody, osiągów i separacji|Tak, tryb zawsze daje prawo do 5 m|Tak, jeśli osoba patrzy na drona|Tak, jeśli lot trwa do minuty||o31b|!
+2|2019/947, UAS.OPEN.030 pkt 2 lit. b|Kandydat zdał egzamin A2, ale nie odbył samokształcenia praktycznego. Czy dostanie certyfikat A2?|Nie, szkolenie praktyczne jest warunkiem wcześniejszym|Tak, praktyka jest zalecana|Tak, jeśli zdał na 100%|Tak, ale ważny rok||o32b|!
+1|2019/947, UAS.STS-01.040 pkt 1|Co pilot STS-01 musi zweryfikować przed rozpoczęciem operacji?|Działanie środków służących zakończeniu lotu|Aktualność polisy na życie|Liczbę zdjęć na karcie|Wersję aplikacji na telefonie obserwatora||h41|!
+1|2019/945, część 16 pkt 8|Jak można uzyskać klasę C5, mając drona C3?|Montując zestaw akcesoriów do konwersji|Zmieniając samo oprogramowanie|Naklejając etykietę C5|Zgłaszając to w PAŻP||hc5|!
+1|2019/945, część 16 pkt 1|Czy dron stałopłat (samolot) bez uwięzi może mieć klasę C5?|Nie|Tak, zawsze|Tak, poniżej 4 kg|Tak, z trybem niskiej prędkości||hc5w|!
+1|2019/947, UAS.STS-01.030 pkt 3|Jak operator STS może potwierdzić adekwatność procedur awaryjnych?|Próbami w locie lub odpowiednią symulacją|Oświadczeniem obserwatora|Zdjęciem miejsca operacji|Opinią klienta||h33a|!
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Lot w STS-01 do 60 m, dron 8 kg. Obszar lotu ma promień 40 m. Jaki promień ma co najmniej cały kontrolowany obszar naziemny?|65 m|50 m|55 m|80 m|40 m obszaru lotu + 10 m obszaru bezpieczeństwa + 15 m bufora = 65 m.|s2t|!
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Lot w STS-01 do 120 m, dron 12 kg. Jaką szerokość mają razem co najmniej obszar bezpieczeństwa i bufor ryzyka?|70 m|35 m|60 m|130 m|10 m obszaru bezpieczeństwa + 60 m bufora = 70 m.|s2t|!
+1|2019/947, UAS.STS-01.020 pkt 1 lit. c|Dron na uwięzi 40 m w STS-01. Jaki promień ma kontrolowany obszar naziemny?|45 m|40 m|50 m|80 m|40 m + 5 m = 45 m.|s2u|!
+1|2019/947, UAS.STS-01.010 pkt 3|W STS-01 latasz na dozwolonym maksimum 120 m. Jak wysoko może sięgać cała przestrzeń operacyjna?|Do 150 m|Do 120 m|Do 130 m|Do 170 m|120 m + 30 m = 150 m. Te 30 m to zapas na sytuacje nietypowe, a nie na planowany lot.|s13|!
+1|2019/947, UAS.STS-01.040 pkt 2 lit. g|Podmuch zaczyna spychać drona poza przestrzeń lotu, ale nie grozi wylotem poza przestrzeń operacyjną. Co stosujesz?|Procedury bezpieczeństwa|Od razu system przerwania lotu|Procedury zmiany operatora|Nic, to normalna sytuacja|System przerwania lotu uruchamia się, gdy dron może opuścić przestrzeń operacyjną.|s4g|!
+2S|2019/947, UAS.STS-02.020 pkt 8 lit. b|Jaki system musi być aktywny w dronie podczas operacji STS-02?|Zapobiegający przekroczeniu granic przestrzeni lotu|Nagrywający dźwięk otoczenia|Rozpoznający twarze|Automatycznie śledzący pilota||h8b|!
+2S|2019/947, UAS.STS-02.020 pkt 6 lit. c|Obserwator stoi 900 m od pilota w kierunku lotu. Jak daleko od pilota może maksymalnie lecieć dron w tej linii w STS-02?|1900 m|1000 m|2000 m|2900 m|Dron może być do 1 km od najbliższego obserwatora (900 + 1000 = 1900 m) i do 2 km od pilota. Wiąże mniejsza wartość.|t6c|!
+2S|2019/947, UAS.STS-02.020 pkt 6 lit. d|Planujesz STS-02 i chcesz ustawić obserwatora 1,5 km od pilota, aby widział koniec trasy. Czy to dozwolone?|Nie, obserwator może być do 1 km od pilota|Tak, jeśli ma łączność radiową|Tak, do 2 km|Tak, jeśli widzialność wynosi 10 km||t6d|!
+2S|2019/947, UAS.STS-02.030 pkt 10|Co operator sprawdza przy rozmieszczaniu kilku obserwatorów w STS-02?|Czy między ich strefami nie ma luk|Czy mają kompetencje A2|Czy stoją parami|Czy każdy ma własnego drona||h10|!
+2S|2019/945, część 17 pkt 8 lit. c|Skąd operator STS-02 bierze długość drogi drona po przerwaniu lotu, potrzebną do wyznaczenia bufora?|Z instrukcji producenta|Z prognozy pogody|Z decyzji PAŻP|Z tabeli STS-01||hc6|!
+2S|2019/947, art. 2 pkt 25|Czym różni się obserwator przestrzeni powietrznej od obserwatora BSP?|Obserwuje przestrzeń i ruch, a nie samego drona|Steruje dronem przy awarii|Musi stać tuż obok pilota|Pracuje wyłącznie w wieży lotniska||h25|!
+S|2019/947, UAS.SPEC.020 pkt 1 lit. b|W jakiej przestrzeni co do zasady dopuszcza się operacje na oświadczenie STS?|Niekontrolowanej, klasy F lub G|Wyłącznie w CTR|Klasy A powyżej FL195|Dowolnej bez warunków|W przestrzeni kontrolowanej jest to możliwe tylko według opublikowanych procedur dla danego obszaru.|h2b|!
+S|2019/947, UAS.SPEC.020 pkt 5|Operator zmienił adres po złożeniu oświadczenia STS. Co robi?|Bezzwłocznie powiadamia właściwy organ|Czeka do końca ważności|Zgłasza to przy następnym locie|Nic, adres nie ma znaczenia||h25p|!
+S|2019/945, część 4 pkt 4|Jaka jest graniczna długość uwięzi drona klasy C3?|Poniżej 50 m|Poniżej 10 m|Poniżej 100 m|Poniżej 120 m||hc3t|!
+B|Instrukcja producenta|Pakiet 6S 10 Ah w transporcie lotniczym. Ile ma energii i co z tego wynika?|222 Wh, czyli za dużo na zwykły bagaż|60 Wh, można go zabrać bez zgody|100 Wh, można go zabrać bez zgody|150 Wh, wystarczy zgoda linii|22,2 V × 10 Ah = 222 Wh. Limit z zgodą przewoźnika to zwykle 160 Wh.||!
+B|Instrukcja producenta|Dron zużywa średnio 20 A, a pakiet ma 5 Ah. Chcesz lądować przy 20% zapasu. Ile minut możesz lecieć?|Około 12 minut|Około 15 minut|Około 20 minut|Około 4 minut|80% z 5 Ah to 4 Ah. 4 Ah ÷ 20 A = 0,2 h, czyli 12 minut.||!
+B|Instrukcja producenta|Jeden pakiet 4S pokazuje ogniwa 3,85 / 3,84 / 3,85 / 3,42 V. Co robisz?|Nie lecę, jedno ogniwo wyraźnie odstaje|Lecę, bo suma napięć jest wysoka|Lecę, ale tylko w trybie sportowym|Rozładowuję wszystkie do 3,0 V|Tak duża różnica (ponad 0,4 V) wskazuje na uszkodzone ogniwo, które może nagle stracić napięcie w locie.||!
+M|Meteorologia|Dron leci 12 m/s względem powietrza, wiatr czołowy ma 8 m/s. Jak długo potrwa powrót z 1200 m?|5 minut|1 minutę 40 sekund|1 minutę|10 minut|Prędkość względem ziemi to 12 − 8 = 4 m/s, a 1200 ÷ 4 = 300 s.||!
+M|Meteorologia|Co w depeszy METAR oznacza 27015G28KT?|Wiatr 270°, 15 węzłów, w porywach 28|Wiatr 270°, 28 węzłów, w porywach 15|Wiatr 15°, 27 węzłów|Widzialność 2700 m, chmury na 1500 stóp|G pochodzi od gust, czyli poryw.||!
+M|Meteorologia|Porywy w METAR to 28 węzłów. Ile to mniej więcej m/s?|Około 14 m/s|Około 7 m/s|Około 28 m/s|Około 56 m/s|28 × 0,51 to około 14 m/s. Większość małych dronów ma limit 10–12 m/s.||!
+M|Meteorologia|Która klasa zachmurzenia METAR oznacza całkowite pokrycie nieba?|OVC|FEW|SCT|BKN|FEW to 1–2/8, SCT 3–4/8, BKN 5–7/8, a OVC 8/8.||!
+1|2019/947, art. 2 pkt 33|Po co wyznacza się bufor ryzyka naziemnego?|Aby chronić osoby na ziemi, gdy dron opuści przestrzeń operacyjną|Aby zapewnić miejsce na parking ekipy|Aby zwiększyć zasięg łącza|Aby dron mógł planowo latać dalej||h33|!
+</script>
+
+<script id="cytaty" type="text/plain">
+# klucz | źródło | cytat dosłowny
+d2|2019/947, art. 2 pkt 2|„operator systemu bezzałogowego statku powietrznego” oznacza dowolną osobę prawną lub fizyczną eksploatującą lub zamierzającą eksploatować co najmniej jeden system bezzałogowego statku powietrznego
+d3|2019/947, art. 2 pkt 3|„zgromadzenia osób” oznaczają zgromadzenia, w przypadku których zagęszczenie obecnych osób uniemożliwia im przemieszczanie się
+d8|2019/947, art. 2 pkt 8|„operacja poza zasięgiem widoczności wzrokowej” („BVLOS”) oznacza rodzaj operacji z użyciem systemu bezzałogowego statku powietrznego, która nie jest wykonywana w zasięgu widoczności wzrokowej
+d9|2019/947, art. 2 pkt 9|„certyfikat operatora lekkich systemów bezzałogowych statków powietrznych” („certyfikat LUC”) oznacza certyfikat wydany operatorowi systemu bezzałogowego statku powietrznego przez właściwy organ
+d17|2019/947, art. 2 pkt 17|„operacja autonomiczna” oznacza operację, w trakcie której bezzałogowy statek powietrzny wykonuje operacje bez możliwości podjęcia interwencji przez pilota bezzałogowego statku powietrznego
+d18|2019/947, art. 2 pkt 18|„osoby postronne” oznaczają osoby, które nie uczestniczą w wykonywaniu operacji z użyciem systemu bezzałogowego statku powietrznego lub które nie są świadome poleceń wydawanych przez operatora systemu bezzałogowego statku powietrznego i zalecanych przez niego środków bezpieczeństwa
+d21|2019/947, art. 2 pkt 21|operator systemu bezzałogowego statku powietrznego jest w stanie zadbać o to, by znajdowały się na nim wyłącznie osoby zaangażowane w operację
+d22|2019/947, art. 2 pkt 22|„maksymalna masa startowa” („MTOM”) oznacza maksymalną określoną przez producenta lub konstruktora masę bezzałogowego statku powietrznego, obejmującą obciążenie użytkowe i paliwo, przy której można eksploatować bezzałogowy statek powietrzny
+d24|2019/947, art. 2 pkt 24|„obserwator bezzałogowego statku powietrznego” oznacza osobę znajdującą się obok pilota bezzałogowego statku powietrznego, która – poprzez obserwację wzrokową bezzałogowego statku powietrznego okiem nieuzbrojonym – pomaga pilotowi
+d28|2019/947, art. 2 pkt 28|„przestrzeń lotu” oznacza pojemność przestrzeni powietrznej zdefiniowaną przestrzennie i czasowo, w której operator systemu bezzałogowego statku powietrznego planuje wykonać operację w ramach normalnych procedur
+d32|2019/947, art. 2 pkt 32|„przestrzeń operacyjna” oznacza połączenie przestrzeni lotu i przestrzeni bezpieczeństwa
+a3|2019/947, art. 3|Operacje z użyciem systemu bezzałogowego statku powietrznego wykonuje się w kategorii „otwartej”, „szczególnej” lub „certyfikowanej”
+a3a|2019/947, art. 3 lit. a|w kategorii „otwartej” nie wymagają uzyskania uprzedniego zezwolenia na operację ani złożenia przez operatora systemu bezzałogowego statku powietrznego oświadczenia o operacji przed rozpoczęciem operacji
+a3b|2019/947, art. 3 lit. b|w kategorii „szczególnej” wymagają uzyskania zezwolenia na operację wydanego przez właściwy organ na podstawie art. 12 lub uzyskania zezwolenia zgodnie z art. 16 bądź – w okolicznościach określonych w art. 5 ust. 5 – złożenia oświadczenia przez operatora
+a4b|2019/947, art. 4 ust. 1 lit. b|bezzałogowy statek powietrzny ma maksymalną masę startową mniejszą niż 25 kg
+a4d|2019/947, art. 4 ust. 1 lit. d|pilot bezzałogowego statku powietrznego utrzymuje bezzałogowy statek powietrzny przez cały czas w zasięgu widoczności wzrokowej VLOS
+a4e|2019/947, art. 4 ust. 1 lit. e|podczas lotu bezzałogowy statek powietrzny jest utrzymywany w odległości nie większej niż 120 metrów od najbliższego punktu powierzchni ziemi
+a4f|2019/947, art. 4 ust. 1 lit. f|podczas lotu bezzałogowy statek powietrzny nie przewozi materiałów niebezpiecznych, ani nie zrzuca żadnych materiałów
+a51|2019/947, art. 5 ust. 1|W przypadku gdy jeden z wymogów określonych w art. 4 lub w części A załącznika nie jest spełniony, operator systemu bezzałogowego statku powietrznego jest zobowiązany uzyskać zezwolenie na operację
+a52|2019/947, art. 5 ust. 2|Przed złożeniem wniosku do właściwego organu o zezwolenie na operację na podstawie art. 12 operator przeprowadza ocenę ryzyka zgodnie z art. 11
+a6|2019/947, art. 6 ust. 1 lit. b|wiąże się ona z przewozem osób
+a91|2019/947, art. 9 ust. 1|Minimalny wiek pilota bezzałogowego statku powietrznego wykonującego operacje z użyciem systemu bezzałogowego statku powietrznego w kategorii „otwartej” i „szczególnej” wynosi 16 lat
+a92|2019/947, art. 9 ust. 2 lit. c|w przypadku gdy wykonują oni operacje pod bezpośrednim nadzorem pilota bezzałogowego statku powietrznego spełniającego wymogi ust. 1 i art. 8
+a14m|2019/947, art. 14 ust. 5 lit. a|które mają MTOM wynoszącą 250 g lub więcej lub które w przypadku uderzenia mogą przekazać człowiekowi energię kinetyczną o wartości powyżej 80 dżuli
+a14c|2019/947, art. 14 ust. 5 lit. a|które wyposażono w czujnik zdolny do zbierania danych osobowych, chyba że dany statek powietrzny spełnia wymogi dyrektywy 2009/48/WE
+a14b|2019/947, art. 14 ust. 5 lit. b|jeżeli wykonują operacje w kategorii „szczególnej” z użyciem bezzałogowego statku powietrznego bez względu na jego masę
+a146|2019/947, art. 14 ust. 6|nie może być jednocześnie zarejestrowany w więcej niż jednym państwie członkowskim
+a148|2019/947, art. 14 ust. 8|umieszczają swój numer rejestracyjny na każdym bezzałogowym statku powietrznym spełniającym warunki określone w ust. 5
+a18|2019/947, art. 18 lit. d|wydawanie, zmienianie, zawieszanie, ograniczanie lub cofanie zezwoleń na operację oraz certyfikatów LUC
+a19|2019/947, art. 19 ust. 2|zgłasza właściwemu organowi wszelkie zdarzenia związane z bezpieczeństwem
+a20a|2019/947, art. 20 lit. a|w podkategorii A1 zdefiniowanej w części A załącznika, pod warunkiem że bezzałogowy statek powietrzny ma maksymalną masę startową wynoszącą mniej niż 250 g wraz z obciążeniem użytkowym
+a20b|2019/947, art. 20 lit. b|w podkategorii A3 zdefiniowanej w części A załącznika, pod warunkiem że bezzałogowy statek powietrzny ma maksymalną masę startową wynoszącą mniej niż 25 kg wraz z paliwem i obciążeniem użytkowym
+o13|2019/947, UAS.OPEN.010 pkt 3|w odległości 50 metrów w poziomie od sztucznej przeszkody o wysokości przekraczającej 105 metrów, na wniosek podmiotu odpowiedzialnego za przeszkodę maksymalną wysokość operacji z użyciem systemu bezzałogowego statku powietrznego można zwiększyć o maksymalnie 15 metrów powyżej wysokości przeszkody
+o21|2019/947, UAS.OPEN.020 pkt 1|W przypadku nieprzewidzianego przelotu nad osobami postronnymi pilot bezzałogowego statku powietrznego ogranicza w możliwie największym stopniu czas, przez jaki bezzałogowy statek powietrzny przelatuje nad tymi osobami
+o22|2019/947, UAS.OPEN.020 pkt 2|może wykonywać lot nad osobami postronnymi, ale nigdy nie może przelatywać nad zgromadzeniami osób
+o23|2019/947, UAS.OPEN.020 pkt 3|w przypadku aktywacji trybu podążania za stacją bazową – w odległości maksymalnie 50 metrów od pilota bezzałogowego statku powietrznego
+o24|2019/947, UAS.OPEN.020 pkt 4 lit. b|uzyskując co najmniej 75 % całkowitej liczby punktów. Egzamin musi obejmować 40 pytań wielokrotnego wyboru
+o25|2019/947, UAS.OPEN.020 pkt 5 lit. a|wynoszącą mniej niż 250 g i maksymalną prędkość eksploatacyjną mniejszą niż 19 m/s w przypadku systemu bezzałogowego statku powietrznego skonstruowanego do użytku prywatnego
+o31|2019/947, UAS.OPEN.030 pkt 1|bezzałogowy statek powietrzny nie przelatuje nad osobami postronnymi, a operacje z użyciem systemów bezzałogowych statków powietrznych odbywają się w bezpiecznej odległości co najmniej 30 metrów w poziomie od tych osób
+o31b|2019/947, UAS.OPEN.030 pkt 1|może zmniejszyć bezpieczną odległość w poziomie do minimum 5 metrów od osoby postronnej, jeżeli obsługuje bezzałogowy statek powietrzny z uruchomioną funkcją trybu niskiej prędkości oraz po dokonaniu oceny sytuacji pod kątem: a) warunków pogodowych; b) osiągów bezzałogowego statku powietrznego; c) segregacji obszaru, nad którym wykonywany jest lot
+o32b|2019/947, UAS.OPEN.030 pkt 2 lit. b|ukończenie praktycznego szkolenia w trybie samokształcenia w zakresie warunków operacyjnych dla podkategorii A3
+o32c|2019/947, UAS.OPEN.030 pkt 2 lit. c|uzyskując co najmniej 75 % całkowitej liczby punktów. Egzamin musi obejmować co najmniej 30 pytań wielokrotnego wyboru
+o32t|2019/947, UAS.OPEN.030 pkt 2 lit. c|(i) meteorologia; (ii) osiągi systemu bezzałogowego statku powietrznego w locie; (iii) techniczne i operacyjne środki ograniczające ryzyko na ziemi
+o33|2019/947, UAS.OPEN.030 pkt 3|muszą być wykonywane z użyciem bezzałogowego statku powietrznego, który jest oznaczony jako klasa C2 i spełnia wymogi tej klasy
+o41|2019/947, UAS.OPEN.040 pkt 1|operacja nie będzie stwarzać zagrożenia dla osób postronnych w granicach obszaru, nad którym wykonywany jest lot
+o42|2019/947, UAS.OPEN.040 pkt 2|muszą być wykonywane w bezpiecznej odległości co najmniej 150 metrów w poziomie od terenów mieszkaniowych, użytkowych, przemysłowych lub rekreacyjnych
+o44|2019/947, UAS.OPEN.040 pkt 4 lit. c|jest oznaczony jako klasa C2 i spełnia wymogi tej klasy
+o44e|2019/947, UAS.OPEN.040 pkt 4 lit. e|jest oznaczony jako klasa C4 i spełnia wymogi tej klasy
+o53|2019/947, UAS.OPEN.050 pkt 3|wyznacza pilota bezzałogowego statku powietrznego dla każdego lotu
+o57|2019/947, UAS.OPEN.050 pkt 7|aby wszystkie zaangażowane osoby obecne na obszarze operacji poinformowano o ryzyku oraz by wyraziły one wyraźną zgodę na udział w danej operacji
+o61a|2019/947, UAS.OPEN.060 pkt 1 lit. a|musi posiadać przy sobie dowód potwierdzający posiadane kompetencje podczas wykonywania operacji
+o61b|2019/947, UAS.OPEN.060 pkt 1 lit. b|uzyskuje aktualne informacje istotne z punktu widzenia planowanej operacji z użyciem systemu bezzałogowego statku powietrznego dotyczące wszelkich stref geograficznych
+o61c|2019/947, UAS.OPEN.060 pkt 1 lit. c|sprawdza otoczenie pod kątem obecności ewentualnych osób postronnych
+o61d|2019/947, UAS.OPEN.060 pkt 1 lit. d|zapewnia, aby system bezzałogowego statku powietrznego był w stanie gwarantującym bezpieczne wykonanie zaplanowanego lotu
+o61e|2019/947, UAS.OPEN.060 pkt 1 lit. e|weryfikuje, czy masa tego systemu nie przekracza ani MTOM określonej przez producenta, ani limitu MTOM dla klasy danego systemu
+o62a|2019/947, UAS.OPEN.060 pkt 2 lit. a|nie może wykonywać obowiązków pod wpływem substancji psychoaktywnych lub alkoholu bądź w sytuacji, gdy nie jest zdolny do wykonywania swoich zadań z powodu urazu, zmęczenia, zażywanych leków, choroby lub z innych przyczyn
+o62b|2019/947, UAS.OPEN.060 pkt 2 lit. b|przerywa lot, jeżeli operacja stwarza zagrożenie dla innych statków powietrznych, ludzi, zwierząt, środowiska lub mienia
+o62v|2019/947, UAS.OPEN.060 pkt 2 lit. b|prowadzi dokładny wizualny przegląd przestrzeni powietrznej otaczającej bezzałogowy statek powietrzny w celu uniknięcia wszelkiego ryzyka kolizji z załogowymi statkami powietrznymi
+o62e|2019/947, UAS.OPEN.060 pkt 2 lit. e|eksploatuje system bezzałogowego statku powietrznego zgodnie z instrukcją producenta dostarczoną przez producenta, w tym zgodnie z wszelkimi mającymi zastosowanie ograniczeniami
+o62g|2019/947, UAS.OPEN.060 pkt 2 lit. g|podczas wykonywania operacji w nocy zapewnia uruchomienie na bezzałogowym statku powietrznym migającego zielonego światła
+o63|2019/947, UAS.OPEN.060 pkt 3|nie mogą przelatywać w pobliżu lub w granicach obszarów, na których trwają działania ratownicze, chyba że posiadają na to zezwolenie wydane przez odpowiedzialne służby ratownicze
+o71|2019/947, UAS.OPEN.070 pkt 1|zachowują ważność przez pięć lat
+p24|2019/947, UAS.SPEC.020 pkt 4|Po otrzymaniu potwierdzenia odbioru i kompletności operator systemu bezzałogowego statku powietrznego ma prawo rozpocząć operację
+p5g|2019/947, UAS.SPEC.050 pkt 1 lit. g|informacji na temat operacji z wykorzystaniem systemów bezzałogowych statków powietrznych, w tym wszelkich nadzwyczajnych zdarzeń technicznych lub operacyjnych oraz innych danych wymaganych na podstawie oświadczenia lub zezwolenia na operację, przez co najmniej 3 lata
+p6a|2019/947, UAS.SPEC.060 pkt 1 lit. a|nie może wykonywać obowiązków pod wpływem substancji psychoaktywnych lub alkoholu
+s0|2019/947, dodatek 1, rozdział I|STS-01 – Operacje w zasięgu widoczności wzrokowej VLOS nad kontrolowanym obszarem naziemnym w środowisku zaludnionym
+s11|2019/947, UAS.STS-01.010 pkt 1|W czasie lotu bezzałogowy statek powietrzny utrzymuje się w odległości 120 m od najbliższego punktu powierzchni Ziemi
+s13|2019/947, UAS.STS-01.010 pkt 3|Maksymalna wysokość przestrzeni operacyjnej nie może przekraczać 30 m powyżej maksymalnej wysokości dozwolonej w pkt 1 i 2
+s14|2019/947, UAS.STS-01.010 pkt 4|Podczas lotu bezzałogowy statek powietrzny nie może przenosić materiałów niebezpiecznych
+s2a|2019/947, UAS.STS-01.020 pkt 1 lit. a|muszą być wykonywane w taki sposób, aby bezzałogowy statek powietrzny przez cały czas znajdowała się w zasięgu widoczności wzrokowej
+s2b|2019/947, UAS.STS-01.020 pkt 1 lit. c|obszar przestrzeni bezpieczeństwa z granicą zewnętrzną lub granicami zewnętrznymi wykraczającymi o co najmniej 10 m poza granicę lub granice obszaru przestrzeni lotu
+s2k|2019/947, UAS.STS-01.030 pkt 2|określa przestrzeń operacyjną i bufor ryzyka naziemnego w odniesieniu do planowanych operacji, w tym kontrolowany obszar naziemny obejmujący rzuty na powierzchnię Ziemi zarówno przestrzeni operacyjnej, jak i bufora
+s2t|2019/947, UAS.STS-01.020 pkt 1 lit. c, tabela|Do 30 m: 10 m (MTOM do 10 kg), 20 m (powyżej 10 kg). Do 60 m: 15 m, 30 m. Do 90 m: 20 m, 45 m. Do 120 m: 25 m, 60 m
+s2u|2019/947, UAS.STS-01.020 pkt 1 lit. c|promień równy długości uwięzi plus 5 m, wychodzący z punktu, w którym uwieź ma punkt mocowania na powierzchni Ziemi
+s2d|2019/947, UAS.STS-01.020 pkt 1 lit. d|muszą być wykonywane przy prędkości względem ziemi mniejszej niż 5 m/s w przypadku wolnych bezzałogowych statków powietrznych
+s2f|2019/947, UAS.STS-01.020 pkt 1 lit. f|który jest oznaczony jako klasa C5 i spełnia wymogi tej klasy
+s23|2019/947, UAS.STS-01.020 pkt 3|Certyfikat ten jest ważny przez pięć lat
+s31|2019/947, UAS.STS-01.030 pkt 1|opracowuje instrukcję operacyjną obejmującą elementy określone w dodatku 5
+s34|2019/947, UAS.STS-01.030 pkt 4|opracowuje skuteczny plan działania w sytuacjach awaryjnych odpowiedni dla operacji, obejmujący co najmniej: a) plan ograniczenia eskalacji skutków sytuacji awaryjnej
+s38|2019/947, UAS.STS-01.030 pkt 8|zapewnia, aby przed rozpoczęciem operacji ustanowiono kontrolowany obszar naziemny, który jest skuteczny
+s4a|2019/947, UAS.STS-01.040 pkt 2 lit. a|przerywa lot, jeżeli operacja stwarza zagrożenie dla innych statków powietrznych, ludzi, zwierząt, środowiska lub mienia
+s4d|2019/947, UAS.STS-01.040 pkt 2 lit. d|obsługuje tylko jeden bezzałogowy statek powietrzny w danym czasie
+s4e|2019/947, UAS.STS-01.040 pkt 2 lit. e|nie może obsługiwać bezzałogowego statku powietrznego z poruszającego się pojazdu
+s4f|2019/947, UAS.STS-01.040 pkt 2 lit. f|nie może przekazywać kontroli nad bezzałogowym statkiem powietrznym innej CMU
+s4g|2019/947, UAS.STS-01.040 pkt 2 lit. g|stosuje procedury bezpieczeństwa określone przez operatora systemu bezzałogowego statku powietrznego na wypadek sytuacji odbiegających od normy
+s4h|2019/947, UAS.STS-01.040 pkt 2 lit. h|uruchamia środki służące zakończeniu lotu, w przypadku gdy pilot bezzałogowego statku powietrznego ma przesłanki, by sądzić, że bezzałogowy statek powietrzny może przekroczyć granice przestrzeni operacyjnej
+x40|2019/947, dodatek 1, załącznik A pkt 1 lit. a|musi obejmować co najmniej 40 pytań wielokrotnego wyboru
+x30|2019/947, dodatek 1, załącznik A pkt 1 lit. b|egzamin składa się z co najmniej 30 pytań wielokrotnego wyboru
+x75|2019/947, dodatek 1, załącznik A pkt 1 lit. c|musi uzyskać co najmniej 75 % całkowitej liczby punktów
+t0|2019/947, dodatek 1, rozdział II|Operacje poza zasięgiem widoczności wzrokowej BVLOS z udziałem obserwatorów przestrzeni powietrznej nad kontrolowanym obszarem naziemnym w środowisku słabo zaludnionym
+t11|2019/947, UAS.STS-02.010 pkt 1|W czasie lotu bezzałogowy statek powietrzny utrzymuje się w odległości 120 m od najbliższego punktu powierzchni Ziemi
+t22|2019/947, UAS.STS-02.020 pkt 2|nad kontrolowanym obszarem naziemnym w całości znajdującym się w słabo zaludnionym środowisku
+t2b|2019/947, UAS.STS-02.020 pkt 2 lit. b|muszą wykraczać o co najmniej 10 m poza granicę lub granice obszaru przestrzeni lotu
+t2c|2019/947, UAS.STS-02.020 pkt 2 lit. c|bufor ryzyka naziemnego obejmujący odległość co najmniej równą odległości, którą najprawdopodobniej pokona bezzałogowy statek powietrzny po aktywacji środków służących zakończeniu lotu
+t3|2019/947, UAS.STS-02.020 pkt 3|na obszarze, na którym minimalna widzialność w locie wynosi ponad 5 km
+t4|2019/947, UAS.STS-02.020 pkt 4|w zasięgu wzroku pilota bezzałogowego statku powietrznego podczas startu i lądowania bezzałogowego statku powietrznego, chyba że lądowanie jest wynikiem awaryjnego zakończenia lotu
+t5|2019/947, UAS.STS-02.020 pkt 5|jeżeli w operacji nie uczestniczy obserwator przestrzeni powietrznej – prowadząc lot bezzałogowym statkiem powietrznym w odległości maksymalnie 1 km od pilota
+t5b|2019/947, UAS.STS-02.020 pkt 5|bezzałogowy statek powietrzny musi poruszać się po uprzednio zaprogramowanym torze lotu
+t6b|2019/947, UAS.STS-02.020 pkt 6 lit. b|bezzałogowy statek powietrzny eksploatuje się w odległości nie większej niż 2 km od pilota bezzałogowego statku powietrznego
+t6c|2019/947, UAS.STS-02.020 pkt 6 lit. c|bezzałogowy statek powietrzny eksploatuje się w odległości nie większej niż 1 km od obserwatora przestrzeni powietrznej, który znajduje się najbliżej
+t6d|2019/947, UAS.STS-02.020 pkt 6 lit. d|odległość między dowolnym obserwatorem przestrzeni powietrznej a pilotem bezzałogowego statku powietrznego jest nie większa niż 1 km
+t6e|2019/947, UAS.STS-02.020 pkt 6 lit. e|dostępne są niezawodne i skuteczne środki komunikacji umożliwiające komunikację między pilotem bezzałogowego statku powietrznego a obserwatorami przestrzeni powietrznej
+t8|2019/947, UAS.STS-02.020 pkt 8 lit. a|jest oznaczony jako klasa C6 i spełnia wymogi tej klasy
+t50|2019/947, UAS.STS-02.050 pkt 3|ostrzega pilota bezzałogowego statku powietrznego w przypadku wykrycia zagrożenia oraz pomaga w unikaniu lub minimalizowaniu potencjalnych negatywnych skutków
+c0|2019/945, część 1 pkt 1|jego MTOM, łącznie z obciążeniem użytkowym, wynosi poniżej 250 g
+c1|2019/945, część 2 pkt 1|energia przenoszona na głowę będzie mniejsza niż 80 J, lub ewentualnie jego MTOM z obciążeniem użytkowym wynosi poniżej 900 g
+c2|2019/945, część 3 pkt 1|jego MTOM, łącznie z obciążeniem użytkowym, wynosi poniżej 4 kg
+c2s|2019/945, część 3 pkt 9|tryb niskiej prędkości wybierany przez pilota bezzałogowego statku powietrznego, ograniczający prędkość względem ziemi do nie więcej niż 3 m/s
+c3|2019/945, część 4 pkt 1|jego MTOM, łącznie z obciążeniem użytkowym, wynosi poniżej 25 kg, a maksymalny typowy wymiar wynosi mniej niż 3 m
+c4|2019/945, część 5 pkt 3|nie może działać w trybach automatycznego sterowania, z wyjątkiem funkcji awaryjnej stabilizacji lotu
+c5s|2019/945, część 16 pkt 4|ograniczający prędkość względem ziemi do nie więcej niż 5 m/s
+c5f|2019/945, część 16 pkt 5|wymuszający opadanie bezzałogowego statku powietrznego i zapobieganie jego aktywnemu przemieszczaniu się w płaszczyźnie poziomej
+c6|2019/945, część 17 pkt 1|jego maksymalna prędkość względem ziemi dla lotu w poziomie wynosi nie więcej niż 50 m/s
+l2|Prawo lotnicze, art. 156a ust. 2|Zamiar wykonania operacji z użyciem systemu bezzałogowego statku powietrznego podlega zgłoszeniu do Polskiej Agencji Żeglugi Powietrznej
+lh|Prawo lotnicze, art. 156h ust. 1|Polska Agencja Żeglugi Powietrznej wyznacza strefy geograficzne
+lw|Prawo lotnicze, art. 156zb ust. 1|Minimalny wiek pilota bezzałogowego statku powietrznego wykonującego operacje z użyciem systemu bezzałogowego statku powietrznego w kategorii „otwartej”, o której mowa w art. 4 rozporządzenia nr 2019/947/UE, i „szczególnej”, o której mowa w art. 5 rozporządzenia nr 2019/947/UE, wynosi 14 lat
+lo|Prawo lotnicze, art. 209 ust. 1a|operatorami systemów bezzałogowych statków powietrznych użytkujący bezzałogowe statki powietrzne o masie startowej od 0,25 kg do 20 kg są obowiązani do zawarcia umowy ubezpieczenia odpowiedzialności cywilnej
+u2|Dz.U. 2025 poz. 1485, § 2 ust. 1|jest objęta odpowiedzialność cywilna operatora systemu bezzałogowego statku powietrznego użytkującego bezzałogowy statek powietrzny o masie startowej od 0,25 kg do 20 kg
+u4|Dz.U. 2025 poz. 1485, § 4 ust. 1|wynosi równowartość w złotych 50 000 SDR
+u5|Dz.U. 2025 poz. 1485, § 5|Rozporządzenie wchodzi w życie z dniem 13 listopada 2025 r.
+z72|376/2014, art. 4 ust. 7|zgłaszają zdarzenia w terminie 72 godzin od chwili, w której dowiedziały się o zdarzeniu
+r4|RODO, art. 4 pkt 1|„dane osobowe” oznaczają informacje o zidentyfikowanej lub możliwej do zidentyfikowania osobie fizycznej
+r5c|RODO, art. 5 ust. 1 lit. c|adekwatne, stosowne oraz ograniczone do tego, co niezbędne do celów, w których są przetwarzane
+r5f|RODO, art. 5 ust. 1 lit. f|ochronę przed niedozwolonym lub niezgodnym z prawem przetwarzaniem oraz przypadkową utratą, zniszczeniem lub uszkodzeniem
+r12|RODO, art. 12 ust. 3|w terminie miesiąca od otrzymania żądania – udziela osobie, której dane dotyczą, informacji o działaniach podjętych w związku z żądaniem
+r17|RODO, motyw 65|do ustalenia, dochodzenia lub obrony roszczeń
+gP|PAŻP za wytycznymi ULC nr 4/2025|strefę zakazaną dla systemów bezzałogowych statków powietrznych, w której operacje z użyciem systemów bezzałogowych statków powietrznych nie mogą być wykonywane, z wyjątkiem
+gR|PAŻP za wytycznymi ULC nr 4/2025|mogą być wykonywane za zgodą i na warunkach określonych przez Agencję lub podmiot uprawniony, na wniosek którego strefa geograficzna została wyznaczona
+gH|PAŻP za wytycznymi ULC nr 4/2025|o wysokim prawdopodobieństwie uzyskania zgody na operacje
+gL|PAŻP za wytycznymi ULC nr 4/2025|o niskim prawdopodobieństwie uzyskania zgody na operacje
+gI|PAŻP za wytycznymi ULC nr 4/2025|zawierającą informacje konieczne dla zapewnienia bezpieczeństwa wykonywania operacji przy użyciu systemów bezzałogowych statków powietrznych, w tym ostrzeżenia nawigacyjne
+gT|PAŻP za wytycznymi ULC nr 4/2025|w której Agencja wskazuje wymogi techniczne, które obowiązany jest spełniać system bezzałogowego statku powietrznego
+gD|PAŻP, strefy geograficzne|wykonaniu zgłoszenia lotu w aplikacji mobilnej DroneTower
+kE|PAŻP, koordynacja lotów|Po zakończeniu lotu, koniecznie zakończ Check-In
+kT|PAŻP, koordynacja lotów|bezwzględnie STOSUJ się do poleceń Kontrolera TWR przesyłanych poprzez aplikację
+kA|PAŻP, koordynacja lotów|upoważnieni są wyłącznie piloci BSP, którzy posiadają kompetencje do wykonywania lotów w podkategorii A1/A3
+kF|PAŻP, koordynacja lotów|wyposażonym w funkcję systemu sterowania bezzałogowym statkiem powietrznym Fail-Safe / RTH
+kP|PAŻP, koordynacja lotów|pamiętaj aby Twój telefon był zawsze włączony i naładowany
+kB|PAŻP, kiedy muszę mieć misję|każdego lotu BVLOS (bez względu na lokalizację)
+iN|ULC, zdalna identyfikacja|numer rejestracyjny operatora SBSP, - numer seryjny BSP, - czas, położenie i wysokość BSP
+i0|ULC, zdalna identyfikacja|dronów, które są oznaczone jako klasa C0 albo C4
+kA1|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 3 (zm. nr 9 z 2026 r.)|policjant lub pracownik Policji wpisany do ewidencji pilotów BSPP prowadzonej w komórce organizacyjnej Komendy Głównej Policji właściwej w sprawach sztabowych
+kA2|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 10 (zm. nr 9 z 2026 r.)|lot wykonywany podczas doskonalenia zawodowego pilotów lub kandydatów na pilotów BSPP
+kA3|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 14 (zm. nr 75 z 2022 r.)|lot wykonywany w celu sprawdzenia ogólnej sprawności technicznej BSP oraz jego poszczególnych elementów
+kA4|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 7 (zm. nr 75 z 2022 r.)|policjant lub pracownik Policji posiadający uprawnienia pilota BSP, a w trakcie wykonywania czynności z użyciem BSPP, wspomagający pilota BSPP, w szczególności w określaniu położenia w przestrzeni powietrznej BSPP oraz w zapewnieniu bezpiecznej odległości od innych statków powietrznych i przeszkód
+kA5|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 6 (zm. nr 75 z 2022 r.)|pilot BSPP posiadający uprawienia instruktorskie w zakresie szkolenia pilotów BSP
+kA6|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 11|w ramach samodoskonalenia zawodowego
+kA7|Zarządzenie nr 63 KGP, § 2 ust. 1 pkt 2|BSP będący w użytkowaniu Policji, zwany dalej „BSPP”
+kB1|Zarządzenie nr 63 KGP, § 3 ust. 1 (zm. nr 9 z 2026 r.)|BSPP wykorzystuje się do wykonywania operacji w zasięgu widoczności wzrokowej (VLOS) oraz operacji w przestrzeni kontrolowanej, w której służba kontroli ruchu lotniczego jest zapewniana przez instytucję zapewniającą służby żeglugi powietrznej, wykonywanych poza zasięgiem widoczności wzrokowej (BVLOS), w celu realizacji ustawowych zadań Policji
+kB2|Zarządzenie nr 63 KGP, § 3 ust. 2|może być pracownik Policji, z wyłączeniem wykonywania ustawowych zadań Policji
+kB3|Zarządzenie nr 63 KGP, § 3 ust. 3|Wykorzystanie BSPP do wsparcia innych podmiotów w realizacji ich zadań, może nastąpić na podstawie odrębnych umów i zawartych porozumień
+kC1|Zarządzenie nr 63 KGP, § 4 ust. 1|podejmuje kierownik tej jednostki lub komórki, osoba przez niego upoważniona albo dyżurny
+kC2|Zarządzenie nr 63 KGP, § 4 ust. 2 (zm. nr 75 z 2022 r.)|w przypadku, gdy planowany zakres działań z wykorzystaniem BSPP wykracza poza możliwości techniczne jednostki organizacyjnej Policji/komórki organizacyjnej KGP
+kC6|Zarządzenie nr 63 KGP, § 4 ust. 6 (zm. nr 75 z 2022 r.)|Loty szkoleniowe, treningowe i techniczne odbywają się za zgodą kierownika jednostki organizacyjnej Policji lub komórki organizacyjnej KGP albo osoby przez niego upoważnionej lub za zgodą bezpośredniego przełożonego
+kD1|Zarządzenie nr 63 KGP, § 5|Wykorzystanie BSPP zgłasza się właściwemu wojewódzkiemu koordynatorowi
+kE1|Zarządzenie nr 63 KGP, § 6 ust. 1|dokumentuje w książce BSPP czynności realizowane z wykorzystaniem BSPP
+kE3|Zarządzenie nr 63 KGP, § 6 ust. 3|Wykorzystanie BSPP dokumentuje się również w Systemie Wspomagania Dowodzenia Policji, w panelu obsługi zdarzeń
+kF1|Zarządzenie nr 63 KGP, § 7 ust. 1 (zm. nr 75 z 2022 r.)|Czynności związane z wykorzystaniem BSPP realizuje pilot BSPP i obserwator BSPP
+kF3|Zarządzenie nr 63 KGP, § 7 ust. 3 (zm. nr 75 z 2022 r.)|Pilot BSPP decyduje o podziale zadań
+kG1|Zarządzenie nr 63 KGP, § 8|przed lotem sprawdza możliwości wykonania lotu BSPP, a w szczególności: 1) warunki pogodowe; 2) ukształtowanie terenu; 3) ograniczenia eksploatacyjne BSPP; 4) dostępność przestrzeni powietrznej
+kH7|Zarządzenie nr 63 KGP, § 9 ust. 1 pkt 7|powiadomienia właściwej miejscowo komendy powiatowej (miejskiej, rejonowej) Policji, na terenie której wykonuje lot
+kH2|Zarządzenie nr 63 KGP, § 9 ust. 2|W przypadku prowadzenia czynności operacyjno-rozpoznawczych, nie stosuje się ust. 1 pkt 7
+kH3|Zarządzenie nr 63 KGP, § 9 ust. 1 pkt 3|stosowania materiałów eksploatacyjnych zgodnych z zaleceniami producenta dla danego modelu BSP
+kI1|Zarządzenie nr 63 KGP, § 10|podejmuje ostateczną decyzję o możliwości wykonania lotu w oparciu o analizę informacji, o których mowa w § 8
+kJ1|Zarządzenie nr 63 KGP, § 11 ust. 2 pkt 1|niezwłocznie powiadamia dyżurnego komendy wojewódzkiej (Stołecznej) Policji właściwej ze względu na miejsce zdarzenia
+kJ2|Zarządzenie nr 63 KGP, § 11 ust. 2 pkt 2|powiadamia właściwego, ze względu na miejsce zdarzenia, wojewódzkiego koordynatora, przesyłając wypełniony formularz zgłoszenia wypadku/incydentu
+kK1|Zarządzenie nr 63 KGP, § 12 ust. 1 (zm. nr 9 z 2026 r.)|ukończył doskonalenie zawodowe lokalne lub centralne prowadzone w formie kursu specjalistycznego z zakresu BSP, lub
+kK2|Zarządzenie nr 63 KGP, § 12 ust. 2 (zm. nr 9 z 2026 r.)|Instruktor, w porozumieniu z krajowym koordynatorem, dokonuje weryfikacji wiedzy teoretycznej oraz umiejętności praktycznych
+kK3|Zarządzenie nr 63 KGP, § 12 ust. 2 pkt 2 (zm. nr 9 z 2026 r.)|pilota BSPP wpisanego do ewidencji pilotów BSPP – jeden raz w roku kalendarzowym
+kK4|Zarządzenie nr 63 KGP, § 12 ust. 3 (zm. nr 9 z 2026 r.)|który nie uzyskał w danym roku kalendarzowym pozytywnej oceny z weryfikacji, o której mowa w ust. 2 pkt 2, podlega wykreśleniu z ewidencji pilotów BSPP
+kK5|Zarządzenie nr 9 KGP z 2026 r., § 2|który wchodzi w życie z dniem 1 stycznia 2027 r.
+kM1|Zarządzenie nr 63 KGP, § 16 ust. 1|Komendant Główny Policji wyznacza, na wniosek kierownika komórki organizacyjnej KGP właściwej do spraw sztabowych, na krajowego koordynatora osobę
+kM2|Zarządzenie nr 63 KGP, § 17 ust. 1|Komendant wojewódzki Policji, na wniosek naczelnika komórki właściwej do spraw sztabowych, wyznacza na wojewódzkiego koordynatora osobę
+kM3|Zarządzenie nr 63 KGP, § 16 ust. 3 pkt 8|zbieranie oraz analizowanie informacji na temat zdarzeń z udziałem BSPP
+kM4|Zarządzenie nr 63 KGP, § 17 ust. 4 pkt 6|powiadamianie krajowego koordynatora o zdarzeniach z udziałem BSPP oraz BSP
+kR1|Zarządzenie nr 44 KGP z 2026 r., § 2 ust. 1|Do rejestru wpisuje się statki powietrzne Lotnictwa Policji oraz bezzałogowe statki powietrzne używane przez Policję do realizacji zadań służbowych
+kR3|Zarządzenie nr 44 KGP z 2026 r., § 2 ust. 3|nadaje się klauzulę tajności nie niższą niż „zastrzeżone”
+kR5|Zarządzenie nr 44 KGP z 2026 r., § 4 ust. 5|przekazuje wnioskodawcy świadectwo rejestracji oraz przydziela bezzałogowemu statkowi powietrznemu kolejną liczbę porządkową w rejestrze
+kR6|Zarządzenie nr 44 KGP z 2026 r., § 5 ust. 2|Wniosek o zmianę danych statku powietrznego w rejestrze składa się w terminie 30 dni od dnia zmiany danych
+kR7|Zarządzenie nr 44 KGP z 2026 r., § 3 ust. 2|Rejestr prowadzi się w formie papierowej, a jego kopię przechowuje się w formie elektronicznej
+w4|Ustawa o Policji, art. 22c ust. 4 (Dz.U. 2026 poz. 864)|Bezzałogowy statek powietrzny używany przez Policję oznakowuje się w sposób określony w rozporządzeniu wykonawczym Komisji (UE) 2019/947
+w6|Dz.U. 2026 poz. 864, art. 3 (Prawo lotnicze)|Organami nadzoru nad lotnictwem służb porządku publicznego są w Policji i Straży Granicznej odpowiednio Komendant Główny Policji oraz Komendant Główny Straży Granicznej
+w7|Dz.U. 2026 poz. 864, art. 3 (Prawo lotnicze, art. 44)|z wyłączeniem bezzałogowych statków powietrznych pozyskiwanych do niszczenia celów metodą samozniszczenia lub zniszczenia podczas użycia
+w5|Ustawa o Policji, art. 15 ust. 1 pkt 5a|obserwowania i rejestrowania przy użyciu środków technicznych obrazu zdarzeń w miejscach publicznych, a w przypadku czynności operacyjno-rozpoznawczych i administracyjno-porządkowych podejmowanych na podstawie ustawy – także i dźwięku
+v3|Prawo lotnicze, art. 156g ust. 3|w celu realizacji zadań ustawowych, stosuje się wyłącznie przepisy wydane na podstawie ust. 9 pkt 4
+va|Prawo lotnicze, art. 156a ust. 3|Z obowiązku, o którym mowa w ust. 2, Polska Agencja Żeglugi Powietrznej może zwolnić podmioty wykonujące operacje z użyciem systemu bezzałogowego statku powietrznego w związku z zapewnieniem bezpieczeństwa publicznego i porządku publicznego
+vd|Prawo lotnicze, art. 156zd ust. 1|Osoba użytkująca system bezzałogowego statku powietrznego może zostać poddana sprawdzeniu, czy operacja jest wykonywana zgodnie z przepisami prawa
+vd2|Prawo lotnicze, art. 156zd ust. 2|jest obowiązana wykonywać polecenia wydawane przez osobę dokonującą sprawdzenia
+ve|Prawo lotnicze, art. 156ze ust. 1|może zostać zniszczony albo unieruchomiony albo nad jego lotem może zostać przejęta kontrola, w przypadku gdy: 1) przebieg operacji lub działanie bezzałogowego statku powietrznego: a) zagraża lub może zagrozić życiu lub zdrowiu ludzi lub zwierząt
+vec|Prawo lotnicze, art. 156ze ust. 1 pkt 1 lit. c|zakłóca lub może zakłócić przebieg imprezy masowej albo zagraża bezpieczeństwu jej uczestników
+ve4|Prawo lotnicze, art. 156ze ust. 4|odpowiada pilot bezzałogowego statku powietrznego lub operator systemu bezzałogowego statku powietrznego zniszczonego albo unieruchomionego
+vb2|Prawo lotnicze, art. 156zb ust. 2|zalicza szkolenie teoretyczne i zdaje egzamin online za zgodą jednego z rodziców albo opiekuna prawnego
+vp3|Prawo lotnicze, art. 156p ust. 1 pkt 3|certyfikat wiedzy teoretycznej, którego wzór określają przepisy wydane na podstawie ust. 2, oraz potwierdzenie ukończenia szkolenia praktycznego
+f1|Prawo lotnicze, art. 209un ust. 1|niezgodnie z warunkami wykonywania operacji w danej strefie geograficznej, podlega karze pieniężnej w wysokości 10 000 zł za każde naruszenie
+f2|Prawo lotnicze, art. 209un ust. 2|który nie zarejestrował się w rejestrze operatorów, w przypadkach określonych w art. 14 ust. 5 rozporządzenia nr 2019/947/UE, podlega karze pieniężnej w wysokości 10 000 zł
+f3|Prawo lotnicze, art. 209un ust. 3|który nie poinformuje w terminie o zmianie danych zawartych w rejestrze operatorów dotyczących tego operatora, podlega karze pieniężnej w wysokości 500 zł
+f4|Prawo lotnicze, art. 209un ust. 4|z naruszeniem warunków wykonywania takiej operacji określonych w art. 4 ust. 1 rozporządzenia nr 2019/947/UE, podlega karze pieniężnej w wysokości 4000 zł za każde naruszenie
+f10|Prawo lotnicze, art. 209un ust. 10|w art. 5 ust. 5 rozporządzenia nr 2019/947/UE, podlega karze pieniężnej w wysokości 3000 zł
+f9|Prawo lotnicze, art. 209un ust. 9|naruszając warunki certyfikatu LUC, podlega karze pieniężnej w wysokości 12 000 zł
+fo|Prawo lotnicze, art. 209o ust. 3|Podmiot, który nie zawarł umowy ubezpieczenia odpowiedzialności cywilnej, o której mowa w art. 209 ust. 1a, podlega karze pieniężnej w wysokości 4000 zł
+u3|Dz.U. 2025 poz. 1485, § 3|Obowiązek ubezpieczenia OC powstaje nie później niż w dniu poprzedzającym dzień rozpoczęcia wykonywania operacji
+u24|Dz.U. 2025 poz. 1485, § 2 ust. 3 pkt 4|powstałych wskutek wykonywania operacji z naruszeniem przepisów prawa krajowego, wspólnotowego lub międzynarodowego
+n34|2019/947, art. 2 pkt 34|„noc” oznacza godziny między końcem zmierzchu cywilnego a początkiem świtu cywilnego
+n5l|2019/947, UAS.SPEC.050 pkt 1 lit. l|co najmniej jedno migające zielone światło w celu zapewnienia widoczności bezzałogowego statku powietrznego w nocy
+nS1|SERA (923/2012), SERA.3215 lit. a pkt 1|światła antykolizyjne przeznaczone do zwracania uwagi na statki powietrzne
+nS2|SERA (923/2012), SERA.3215 lit. a pkt 2|światła pozycyjne przeznaczone do wskazywania obserwatorowi względnego toru lotu statku powietrznego; inne światła nie powinny być włączone, jeżeli istnieje prawdopodobieństwo pomylenia ich ze światłami pozycyjnymi
+nS3|SERA (923/2012), SERA.3215 lit. c|w celu spełnienia wymogów określonych w lit. a) pkt 1, mają je włączone również w dzień
+nSn|SERA (923/2012), art. 2 („noc”)|gdy środek tarczy słonecznej znajdzie się w punkcie położonym 6 stopni poniżej horyzontu
+h14|2019/947, UAS.OPEN.010 pkt 4|pod warunkiem że bezzałogowy szybowiec pozostaje w każdym momencie lotu na wysokości nie większej niż 120 metrów powyżej pilota
+h93|2019/947, art. 9 ust. 3|w odniesieniu do pilotów bezzałogowych statków powietrznych w kategorii „otwartej” – o maksymalnie 4 lata; b) w odniesieniu do pilotów bezzałogowych statków powietrznych w kategorii „szczególnej” – o maksymalnie 2 lata
+h94|2019/947, art. 9 ust. 4|wyłącznie na terytorium tego państwa członkowskiego
+h16|2019/947, art. 2 pkt 16|z wyłączeniem systemów bezzałogowych statków powietrznych zmontowanych z zestawów części wprowadzonych do obrotu jako gotowy do montażu zestaw
+h25|2019/947, art. 2 pkt 25|„obserwator przestrzeni powietrznej” oznacza osobę, która pomaga pilotowi bezzałogowego statku powietrznego poprzez prowadzenie okiem nieuzbrojonym obserwacji przestrzeni powietrznej
+h33|2019/947, art. 2 pkt 33|„bufor ryzyka naziemnego” oznacza obszar nad powierzchnią Ziemi, który otacza przestrzeń operacyjną
+h73|2019/947, UAS.OPEN.070 pkt 3|W celu przedłużenia ważności kompetencji pilota bezzałogowego statku powietrznego potwierdzonych egzaminem online z wiedzy teoretycznej lub certyfikatu kompetencji pilota bezzałogowego statku powietrznego po ich wygaśnięciu pilot bezzałogowego statku powietrznego stosuje się do przepisów pkt 2 lit. a)
+h25p|2019/947, UAS.SPEC.020 pkt 5|bezzwłocznie powiadamiają właściwy organ o wszelkich zmianach informacji zawartych w złożonym przez nich oświadczeniu
+h2b|2019/947, UAS.SPEC.020 pkt 1 lit. b|w przestrzeni powietrznej niekontrolowanej (klasa F lub G)
+h41|2019/947, UAS.STS-01.040 pkt 1|weryfikuje, czy środki służące zakończeniu lotu bezzałogowego statku powietrznego funkcjonują
+h33a|2019/947, UAS.STS-01.030 pkt 3|a) specjalnych prób w locie; b) symulacji, pod warunkiem że reprezentatywność środków symulacji jest odpowiednia do zamierzonego celu
+h8b|2019/947, UAS.STS-02.020 pkt 8 lit. b|jest eksploatowany z aktywnym systemem zapobiegającym przekroczeniu przez bezzałogowy statek powietrzny granic przestrzeni lotu
+h10|2019/947, UAS.STS-02.030 pkt 10|(iii) nie istnieją luki między strefami pokrytymi przez każdego z obserwatorów przestrzeni powietrznej
+hc5|2019/945, część 16 pkt 8|SBSP klasy C5 może składać się z SBSP klasy C3 z zamontowanym zestawem akcesoriów, który zapewnia przekształcenie SBSP klasy C3 w SBSP klasy C5
+hc5w|2019/945, część 16 pkt 1|być statkiem powietrznym innym niż stałopłat, z wyjątkiem bezzałogowych statków powietrznych na uwięzi
+hc6|2019/945, część 17 pkt 8 lit. c|odległość, jaką bezzałogowy statek powietrzny najprawdopodobniej pokona po uruchomieniu środków mających na celu zakończenie lotu
+hc3t|2019/945, część 4 pkt 4|w przypadku bezzałogowych statków powietrznych na uwięzi długość uwięzi wynosi poniżej 50 m
+hc0h|2019/945, część 1 pkt 3|jego maksymalna osiągalna wysokość nad punktem startu jest ograniczona do 120 m
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),N=40;
+const T={O:'Kategoria otwarta A1/A3',2:'Podkategoria A2',1:'STS-01','2S':'STS-02',S:'Kategoria szczególna',Z:'Strefy i zgłoszenia',P:'Prawo, rejestracja i OC',R:'Prywatność i ochrona',B:'Baterie',U:'Obsługa i budowa drona',M:'Pogoda',C:'Pilot i bezpieczeństwo',N:'Loty nocne i światła',K:'Drony w Policji'};
+const O=['O','2','1','2S','S','Z','P','R','B','U','M','C','N','K'];
+const Q=$('baza').textContent.trim().split('\n').slice(1).map((l,id)=>{const p=l.split('|');return{id,c:p[0],s:p[1],q:p[2],a:p.slice(3,7),e:p[7]||'',k:p[8]||'',h:p[9]==='!'}});
+const K=Object.fromEntries($('cytaty').textContent.trim().split('\n').slice(1).map(l=>{const[k,s,x]=l.split('|');return[k,{s,x}]}));
+const U=[['2019/947','https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02019R0947-20250501'],['2019/945','https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02019R0945-20250624'],['Prawo lotnicze, art','https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=wdu20021301112'],['Zarządzenie nr 63','https://edziennik.policja.gov.pl/DU_KGP/2019/106/akt.pdf'],['Zarządzenie nr 9','https://edziennik.policja.gov.pl/DU_KGP/2026/42/akt.pdf'],['Zarządzenie nr 44','https://edziennik.policja.gov.pl/DU_KGP/2026/120/akt.pdf'],['Ustawa o Policji, art. 22c','https://dziennikustaw.gov.pl/DU/2026/864'],['Dz.U. 2026 poz. 864','https://dziennikustaw.gov.pl/DU/2026/864'],['Ustawa o Policji','https://dziennikustaw.gov.pl/DU/2025/636'],['SERA','https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32012R0923'],['Dz.U. 2025 poz. 1485','https://dziennikustaw.gov.pl/DU/2025/1485'],['376/2014','https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32014R0376'],['RODO','https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32016R0679'],['PAŻP, koord','https://www.pansa.pl/poznaj-pansautm/'],['PAŻP, kiedy','https://www.pansa.pl/kiedy-musze-miec-misje/'],['PAŻP','https://www.pansa.pl/strefy-geograficzne/'],['ULC, zdalna','https://ulc.gov.pl/drony/kategoria-otwarta-informacje/zdalna-identyfikacja']];
+const mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// uzasadnienie: wyjaśnienie, dosłowny cytat (jeśli jest) i źródło
+function why(q,full){const o=[],c=K[q.k],src=el('p','s','Źródło: '),u=c&&U.find(x=>c.s.startsWith(x[0]));if(u){const a=el('a','',q.s);a.href=u[1];a.target='_blank';a.rel='noopener';src.append(a)}else src.append(q.s);
+ if(q.e)o.push(el('p','',q.e));
+ if(c){const f=el('figure'),b=el('blockquote','',c.s.endsWith('tabela')?c.x+'.':'„'+c.x.replace(/„/g,'«').replace(/”/g,'»')+'”');f.append(b,src);if(full)o.push(f);else{const d=el('details');d.append(el('summary','','Pokaż cytat ze źródła'),f);o.push(d)}}else o.push(src);return o}
+// st: q = [{id,o:kolejność odpowiedzi,p:wybrana}], i = bieżące pytanie
+let st={v:'start',q:[],i:0},off=load('dq-off',[]),lv=load('dq-lv','a');
+const good=x=>x.p===0,show=v=>{st.v=v;for(const n of['start','quiz','end'])$(n).hidden=n!==v;scrollTo(0,0)};
+
+function home(){
+ show('start');$('total').textContent=Q.length+' pytań';
+ $('chips').replaceChildren(...O.map(k=>{const l=el('label'),c=el('input');c.type='checkbox';c.id='d-'+k;c.checked=!off.includes(k);c.onchange=()=>{off=O.filter(x=>!$('d-'+x).checked);save('dq-off',off);lab()};l.append(c,el('span','',T[k]),el('b','',Q.filter(q=>q.c===k&&lvl(q)).length));return l}));
+ const h=load('dq-hist',[]);$('hist').textContent=h.length?'Ostatnie wyniki: '+h.slice(-5).reverse().map(x=>x+'%').join(', ')+'.':'';
+ lab()}
+const lvl=q=>lv==='a'||q.h,pool=()=>Q.filter(q=>!off.includes(q.c)&&lvl(q));
+for(const r of document.querySelectorAll('[name=lv]')){r.checked=r.value===lv;r.onchange=()=>{lv=r.value;save('dq-lv',lv);home()}}
+$('all').onclick=()=>{off=off.length?[]:[...O];save('dq-off',off);home()};
+function lab(){const n=pool().length;$('run').disabled=!n;$('all').textContent=off.length?'Zaznacz wszystko':'Odznacz wszystko';$('run').textContent=!n?'Wybierz choć jeden dział':n<N?'Zrób quiz ('+n+' pytań)':'Zrób quiz'}
+function begin(ids,rep){st={v:'quiz',rep,i:0,q:mix(ids).slice(0,N).map(id=>({id,o:mix([0,1,2,3]),p:null}))};show('quiz');draw()}
+const fresh=()=>begin(pool().map(q=>q.id));
+
+function draw(){
+ const x=st.q[st.i],q=Q[x.id],done=x.p!==null;
+ $('num').textContent='Pytanie '+(st.i+1)+' z '+st.q.length;
+ $('pts').textContent='Poprawne: '+st.q.filter(good).length;
+ $('trk').replaceChildren(...st.q.map((y,i)=>el('i',y.p!==null?(good(y)?'g':'r'):i===st.i?'c':'')));
+ $('cat').textContent=T[q.c]+(q.h?' · trudne':'');$('ask').textContent=q.q;
+ $('ans').replaceChildren(...x.o.map(k=>{const b=el('button','a');b.append(el('span','',q.a[k]));
+  if(done){b.disabled=true;if(k===x.p)b.classList.add('sel');if(k===0){b.classList.add('ok');b.append(el('em','','Poprawna'))}else if(k===x.p){b.classList.add('no');b.append(el('em','','Twoja odpowiedź'))}}
+  else b.onclick=()=>pick(k);return b}));
+ $('fb').replaceChildren();
+ if(done){if(!good(x))$('fb').append(el('h3','','Dlaczego: '+q.a[0]));$('fb').append(...why(q,!good(x)))}
+ $('next').hidden=!done;$('next').textContent=st.i+1<st.q.length?'Następne pytanie':'Pokaż wynik'}
+function pick(k){const x=st.q[st.i];if(x.p!==null)return;x.p=k;draw();$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}
+function next(){if(++st.i<st.q.length){draw();scrollTo(0,0);$('ask').focus({preventScroll:true})}else finish()}
+function finish(){
+ st.q=st.q.filter(x=>x.p!==null);if(!st.q.length)return home();
+ if(!st.rep&&st.q.length>=20)save('dq-hist',[...load('dq-hist',[]),Math.round(st.q.filter(good).length/st.q.length*100)].slice(-20));
+ result()}
+function result(){
+ show('end');const n=st.q.length,g=st.q.filter(good).length,bad=st.q.filter(x=>!good(x));
+ $('verd').textContent=g/n>=.75?'Zaliczone':'Jeszcze nie tym razem';$('score').textContent=g+' / '+n;
+ $('pct').textContent=Math.round(g/n*100)+'% poprawnych, próg to 75%.';$('fix').hidden=!bad.length;
+ $('rows').replaceChildren(...O.flatMap(k=>{const s=st.q.filter(x=>Q[x.id].c===k);if(!s.length)return[];const w=s.filter(good).length,r=el('div','row'),b=el('div'),i=el('i');i.style.width=w/s.length*100+'%';b.append(i);r.append(el('span','',T[k]),b,el('b','',w+' / '+s.length));return[r]}));
+ $('bad').replaceChildren(...(bad.length?[el('h2','','Pytania do powtórki'),...bad.map(x=>{const q=Q[x.id],d=el('div','w');d.append(el('b','',q.q),el('p','r','Twoja odpowiedź: '+q.a[x.p]),el('p','g','Poprawna: '+q.a[0]));d.append(...why(q,1));return d})]:[]));
+ $('verd').focus({preventScroll:true})}
+$('run').onclick=$('again').onclick=fresh;$('next').onclick=next;$('quit').onclick=finish;$('home').onclick=home;
+$('fix').onclick=()=>begin(st.q.filter(x=>!good(x)).map(x=>x.id),1);
+addEventListener('keydown',e=>{if(st.v==='quiz'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-4]$/.test(e.key))$('ans').children[e.key-1]?.click()});
+const boot=d=>{home();if(d?.q?.length&&d.q.every(x=>Q[x.id])){st=d;if(d.v==='quiz'){show('quiz');draw()}else if(d.v==='end')result()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+<style>.fb h3{font-size:18px;margin:0 0 8px;line-height:1.3}figure{margin:10px 0 0;padding:14px 16px;background:light-dark(#eaf1fb,#182a45);border-radius:8px;max-width:75ch}blockquote{margin:0 0 8px;font-size:17px}figure p{margin:0!important}main a{color:inherit}summary{cursor:pointer;min-height:44px;padding-block:9px;font-weight:600;color:var(--mag)}details figure{margin-top:0}.a em{font-style:normal;font-size:14px;font-weight:600;flex:none}</style>
+</body></html>
